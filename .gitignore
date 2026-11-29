@@ -1,0 +1,6 @@
+# Keep local personal resume PDF (contains phone number) out of public git history
+Anmol_Handa.pdf
+
+# OS & editor junk
+.DS_Store
+Thumbs.db

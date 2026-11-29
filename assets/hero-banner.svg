@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Anmol Handa - Full Stack Developer and AI Engineer">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="50%" stop-color="#0D1627" />
+      <stop offset="100%" stop-color="#13223D" />
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="55%" stop-color="#7DD3FC" />
+      <stop offset="100%" stop-color="#A5B4FC" />
+    </linearGradient>
+    <linearGradient id="wave1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.28" />
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="wave2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.45" />
+    </linearGradient>
+    <radialGradient id="orb1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orb2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="300" rx="18" />
+    </clipPath>
+    <style>
+      .title { font: 800 46px 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -0.5px; }
+      .subtitle { font: 600 20px 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: 0.3px; }
+      .meta { font: 500 14px 'JetBrains Mono', 'Fira Code', Consolas, monospace; letter-spacing: 0.4px; }
+      .badge-txt { font: 600 12px 'JetBrains Mono', 'Fira Code', Consolas, monospace; letter-spacing: 0.8px; }
+      @keyframes floatOrb1 {
+        0%, 100% { transform: translate(0px, 0px) scale(1); }
+        50% { transform: translate(45px, -20px) scale(1.1); }
+      }
+      @keyframes floatOrb2 {
+        0%, 100% { transform: translate(0px, 0px) scale(1); }
+        50% { transform: translate(-40px, 22px) scale(1.08); }
+      }
+      @keyframes waveSlide1 {
+        0% { transform: translateX(0px); }
+        100% { transform: translateX(-600px); }
+      }
+      @keyframes waveSlide2 {
+        0% { transform: translateX(-600px); }
+        100% { transform: translateX(0px); }
+      }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(1.45); }
+      }
+      @keyframes waveHand {
+        0%, 100% { transform: rotate(0deg); }
+        15% { transform: rotate(18deg); }
+        30% { transform: rotate(-10deg); }
+        45% { transform: rotate(16deg); }
+        60% { transform: rotate(-6deg); }
+        75% { transform: rotate(10deg); }
+      }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.2; }
+        50% { opacity: 0.9; }
+      }
+      .orb-a { animation: floatOrb1 10s ease-in-out infinite; }
+      .orb-b { animation: floatOrb2 12s ease-in-out infinite; }
+      .w1 { animation: waveSlide1 14s linear infinite; }
+      .w2 { animation: waveSlide2 10s linear infinite; }
+      .dot-pulse { transform-origin: 421px 55px; animation: pulseDot 2s ease-in-out infinite; }
+      .hand-wave { transform-origin: 902px 124px; animation: waveHand 2.8s ease-in-out infinite; }
+      .s1 { animation: twinkle 3.2s ease-in-out infinite; }
+      .s2 { animation: twinkle 4.5s ease-in-out 1s infinite; }
+      .s3 { animation: twinkle 3.8s ease-in-out 0.5s infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="1200" height="300" fill="url(#bgGrad)" />
+
+    <!-- Subtle tech grid -->
+    <g stroke="#1E293B" stroke-width="1" opacity="0.45">
+      <path d="M0 60 H1200 M0 120 H1200 M0 180 H1200 M0 240 H1200" />
+      <path d="M150 0 V300 M300 0 V300 M450 0 V300 M600 0 V300 M750 0 V300 M900 0 V300 M1050 0 V300" />
+    </g>
+
+    <!-- Glowing animated orbs -->
+    <circle class="orb-a" cx="220" cy="85" r="190" fill="url(#orb1)" />
+    <circle class="orb-b" cx="980" cy="120" r="210" fill="url(#orb2)" />
+
+    <!-- Twinkling stars / particles -->
+    <circle class="s1" cx="95" cy="52" r="2.2" fill="#38BDF8" />
+    <circle class="s2" cx="185" cy="190" r="1.8" fill="#A5B4FC" />
+    <circle class="s3" cx="1040" cy="58" r="2.4" fill="#38BDF8" />
+    <circle class="s1" cx="1115" cy="165" r="2" fill="#34D399" />
+    <circle class="s2" cx="890" cy="45" r="1.6" fill="#7DD3FC" />
+    <circle class="s3" cx="290" cy="48" r="1.8" fill="#818CF8" />
+
+    <!-- Status Pill -->
+    <rect x="403" y="40" width="394" height="30" rx="15" fill="#0F172A" fill-opacity="0.88" stroke="#1E3A5F" stroke-width="1.2" />
+    <circle class="dot-pulse" cx="421" cy="55" r="4.5" fill="#34D399" />
+    <text x="435" y="59.5" fill="#CBD5E1" class="badge-txt">FULL STACK DEVELOPER  •  AI ENGINEER</text>
+
+    <!-- Main Heading -->
+    <text x="565" y="132" text-anchor="middle" fill="url(#titleGrad)" class="title">Hi there, I'm Anmol Handa</text>
+    <g class="hand-wave">
+      <text x="902" y="132" font-size="40" text-anchor="middle">👋</text>
+    </g>
+
+    <!-- Subtitle -->
+    <text x="600" y="176" text-anchor="middle" fill="#94A3B8" class="subtitle">
+      MERN Stack Architect  •  Generative AI &amp; Multi-Agent Workflows  •  SaaS Systems
+    </text>
+
+    <!-- Tech Highlight Pill Bar -->
+    <text x="600" y="214" text-anchor="middle" fill="#38BDF8" class="meta">
+      React.js  •  Node.js  •  Express  •  MongoDB  •  Redis  •  Gemini AI  •  AWS  •  Docker
+    </text>
+
+    <!-- Animated Waves -->
+    <g class="w1">
+      <path d="M0,255 C150,225 300,285 450,255 C600,225 750,285 900,255 C1050,225 1200,285 1350,255 C1500,225 1650,285 1800,255 L1800,310 L0,310 Z" fill="url(#wave1)" />
+    </g>
+    <g class="w2">
+      <path d="M0,268 C150,295 300,242 450,268 C600,295 750,242 900,268 C1050,295 1200,242 1350,268 C1500,295 1650,242 1800,268 L1800,310 L0,310 Z" fill="url(#wave2)" />
+    </g>
+
+    <!-- Subtle inner border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="18" fill="none" stroke="#1E293B" stroke-width="1.5" />
+  </g>
+</svg>

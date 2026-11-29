@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 230" width="540" height="230" role="img" aria-label="Anmolhanda2002 GitHub Stats">
+  <defs>
+    <linearGradient id="stRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <style>
+      .sans { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+      .hdr { font-size: 14px; font-weight: 700; fill: #38BDF8; }
+      .lbl { font-size: 12.5px; fill: #94A3B8; }
+      .val { font-size: 13.5px; font-weight: 700; fill: #F8FAFC; }
+      @keyframes ringDraw {
+        0% { stroke-dashoffset: 220; }
+        100% { stroke-dashoffset: 38; }
+      }
+      @keyframes glowPulse {
+        0%, 100% { opacity: 0.75; }
+        50% { opacity: 1; }
+      }
+      .ring-anim { stroke-dasharray: 220; animation: ringDraw 1.8s ease-out forwards; }
+      .flame { animation: glowPulse 2s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="538" height="228" rx="14" fill="#0B1120" stroke="#1E293B" stroke-width="1.5" />
+  <text x="24" y="32" class="mono hdr">📊 Anmolhanda2002&apos;s GitHub Overview</text>
+  <text x="516" y="32" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">GitHub GraphQL</text>
+
+  <!-- Left Metrics Column -->
+  <g transform="translate(24, 56)">
+    <text x="0" y="14" class="sans lbl">⭐ Total Stars Earned</text>
+    <text x="275" y="14" text-anchor="end" class="mono val">Live</text>
+
+    <text x="0" y="42" class="sans lbl">💻 Total Commits (Year)</text>
+    <text x="275" y="42" text-anchor="end" class="mono val">Live</text>
+
+    <text x="0" y="70" class="sans lbl">🔀 Pull Requests</text>
+    <text x="275" y="70" text-anchor="end" class="mono val">Live</text>
+
+    <text x="0" y="98" class="sans lbl">🐛 Issues Opened</text>
+    <text x="275" y="98" text-anchor="end" class="mono val">Live</text>
+
+    <text x="0" y="126" class="sans lbl">📦 Owned Repositories</text>
+    <text x="275" y="126" text-anchor="end" class="mono val">Live</text>
+  </g>
+
+  <!-- Vertical Divider -->
+  <line x1="326" y1="52" x2="326" y2="188" stroke="#1E293B" stroke-width="1.2" />
+
+  <!-- Right Streak & Contributions Gauge -->
+  <g transform="translate(432, 108)">
+    <circle cx="0" cy="0" r="35" fill="none" stroke="#1E293B" stroke-width="6" />
+    <circle class="ring-anim" cx="0" cy="0" r="35" fill="none" stroke="url(#stRing)" stroke-width="6" stroke-linecap="round" transform="rotate(-90)" />
+    <text x="0" y="-2" text-anchor="middle" class="mono" font-size="16" font-weight="700" fill="#F8FAFC">Auto</text>
+    <text x="0" y="14" text-anchor="middle" class="mono" font-size="9.5" fill="#7DD3FC">CONTRIBS</text>
+  </g>
+
+  <text x="382" y="176" text-anchor="middle" class="mono flame" font-size="11.5" fill="#34D399">🔥 Current: Sync</text>
+  <text x="480" y="176" text-anchor="middle" class="mono" font-size="11.5" fill="#A5B4FC">🏆 Best: Ready</text>
+
+  <!-- Footer -->
+  <line x1="24" y1="198" x2="516" y2="198" stroke="#1E293B" stroke-width="1" />
+  <text x="24" y="216" class="mono" font-size="10.5" fill="#64748B">Initial Card • Live stats sync automatically on GitHub Action run</text>
+</svg>

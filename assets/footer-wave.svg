@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" width="1200" height="150" role="img" aria-label="Footer Wave Banner">
+  <defs>
+    <linearGradient id="fbg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="50%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#13223D" />
+    </linearGradient>
+    <linearGradient id="fw1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32" />
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.32" />
+    </linearGradient>
+    <linearGradient id="fw2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.5" />
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.5" />
+    </linearGradient>
+    <clipPath id="fClip">
+      <rect x="0" y="0" width="1200" height="150" rx="16" />
+    </clipPath>
+    <style>
+      .ftitle { font: 700 22px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #F8FAFC; }
+      .fsub { font: 500 13.5px 'JetBrains Mono', 'Fira Code', Consolas, monospace; fill: #7DD3FC; }
+      @keyframes fslide1 { 0% { transform: translateX(0); } 100% { transform: translateX(-600px); } }
+      @keyframes fslide2 { 0% { transform: translateX(-600px); } 100% { transform: translateX(0); } }
+      .fw-a { animation: fslide1 12s linear infinite; }
+      .fw-b { animation: fslide2 9s linear infinite; }
+    </style>
+  </defs>
+  <g clip-path="url(#fClip)">
+    <rect width="1200" height="150" fill="url(#fbg)" />
+    <g class="fw-a">
+      <path d="M0,45 C150,15 300,75 450,45 C600,15 750,75 900,45 C1050,15 1200,75 1350,45 C1500,15 1650,75 1800,45 L1800,0 L0,0 Z" fill="url(#fw1)" />
+    </g>
+    <g class="fw-b">
+      <path d="M0,32 C150,58 300,8 450,32 C600,58 750,8 900,32 C1050,58 1200,8 1350,32 C1500,58 1650,8 1800,32 L1800,0 L0,0 Z" fill="url(#fw2)" />
+    </g>
+    <text x="600" y="88" text-anchor="middle" class="ftitle">⭐ Thanks for visiting my GitHub profile!</text>
+    <text x="600" y="116" text-anchor="middle" class="fsub">Anmol Handa  •  Full Stack Developer &amp; AI Engineer  •  handaanmol073@gmail.com</text>
+    <rect x="0.75" y="0.75" width="1198.5" height="148.5" rx="16" fill="none" stroke="#1E293B" stroke-width="1.5" />
+  </g>
+</svg>
