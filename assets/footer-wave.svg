@@ -1,42 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" width="1200" height="150" role="img" aria-label="Footer Wave Banner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 175" width="1200" height="175" role="img" aria-label="Anmol Handa Footer HUD">
   <defs>
-    <linearGradient id="fbg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#070B14" />
-      <stop offset="50%" stop-color="#0F172A" />
-      <stop offset="100%" stop-color="#13223D" />
+    <linearGradient id="fbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#040711" />
+      <stop offset="50%" stop-color="#091326" />
+      <stop offset="100%" stop-color="#0F1E3A" />
     </linearGradient>
     <linearGradient id="fw1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32" />
-      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.32" />
-      <stop offset="100%" stop-color="#34D399" stop-opacity="0.32" />
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28" />
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.28" />
     </linearGradient>
     <linearGradient id="fw2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.5" />
-      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.5" />
-      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.5" />
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.48" />
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.48" />
     </linearGradient>
     <clipPath id="fClip">
-      <rect x="0" y="0" width="1200" height="150" rx="16" />
+      <rect x="0" y="0" width="1200" height="175" rx="18" />
     </clipPath>
     <style>
-      .ftitle { font: 700 22px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #F8FAFC; }
-      .fsub { font: 500 13.5px 'JetBrains Mono', 'Fira Code', Consolas, monospace; fill: #7DD3FC; }
+      .ftitle { font: 800 24px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #F8FAFC; letter-spacing: 0.4px; }
+      .fsub { font: 600 13.5px 'JetBrains Mono', 'Fira Code', Consolas, monospace; fill: #7DD3FC; }
       @keyframes fslide1 { 0% { transform: translateX(0); } 100% { transform: translateX(-600px); } }
       @keyframes fslide2 { 0% { transform: translateX(-600px); } 100% { transform: translateX(0); } }
+      @keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
       .fw-a { animation: fslide1 12s linear infinite; }
       .fw-b { animation: fslide2 9s linear infinite; }
+      .tw1 { animation: twinkle 3s ease-in-out infinite; }
+      .tw2 { animation: twinkle 3.6s ease-in-out 1s infinite; }
     </style>
   </defs>
+
   <g clip-path="url(#fClip)">
-    <rect width="1200" height="150" fill="url(#fbg)" />
+    <rect width="1200" height="175" fill="url(#fbg)" />
+    <g stroke="#1E293B" stroke-width="1" opacity="0.35">
+      <path d="M0 58 H1200 M0 116 H1200" />
+      <path d="M200 0 V175 M400 0 V175 M600 0 V175 M800 0 V175 M1000 0 V175" />
+    </g>
+
     <g class="fw-a">
-      <path d="M0,45 C150,15 300,75 450,45 C600,15 750,75 900,45 C1050,15 1200,75 1350,45 C1500,15 1650,75 1800,45 L1800,0 L0,0 Z" fill="url(#fw1)" />
+      <path d="M0,48 C150,18 300,78 450,48 C600,18 750,78 900,48 C1050,18 1200,78 1350,48 C1500,18 1650,78 1800,48 L1800,0 L0,0 Z" fill="url(#fw1)" />
     </g>
     <g class="fw-b">
-      <path d="M0,32 C150,58 300,8 450,32 C600,58 750,8 900,32 C1050,58 1200,8 1350,32 C1500,58 1650,8 1800,32 L1800,0 L0,0 Z" fill="url(#fw2)" />
+      <path d="M0,34 C150,60 300,10 450,34 C600,60 750,10 900,34 C1050,60 1200,10 1350,34 C1500,60 1650,10 1800,34 L1800,0 L0,0 Z" fill="url(#fw2)" />
     </g>
-    <text x="600" y="88" text-anchor="middle" class="ftitle">⭐ Thanks for visiting my GitHub profile!</text>
-    <text x="600" y="116" text-anchor="middle" class="fsub">Anmol Handa  •  Full Stack Developer &amp; AI Engineer  •  handaanmol073@gmail.com</text>
-    <rect x="0.75" y="0.75" width="1198.5" height="148.5" rx="16" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <circle class="tw1" cx="110" cy="115" r="2.2" fill="#38BDF8" />
+    <circle class="tw2" cx="1090" cy="115" r="2.2" fill="#34D399" />
+
+    <g stroke="#38BDF8" stroke-width="1.8" fill="none" opacity="0.7">
+      <path d="M16 135 V159 H40" />
+      <path d="M1160 159 H1184 V135" />
+    </g>
+
+    <text x="600" y="96" text-anchor="middle" class="ftitle">⭐ LET&apos;S BUILD SOMETHING IMPACTFUL TOGETHER</text>
+    <text x="600" y="128" text-anchor="middle" class="fsub">Anmol Handa  •  Full Stack Developer &amp; AI Engineer  •  handaanmol073@gmail.com</text>
+    <text x="600" y="154" text-anchor="middle" class="fsub" fill="#64748B" font-size="11">SYS.EOF // THANK YOU FOR VISITING GITHUB.COM/ANMOLHANDA2002</text>
+
+    <rect x="0.75" y="0.75" width="1198.5" height="173.5" rx="18" fill="none" stroke="#1E3A5F" stroke-width="1.5" />
   </g>
 </svg>

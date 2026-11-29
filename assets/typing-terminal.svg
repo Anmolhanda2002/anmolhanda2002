@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 205" width="1000" height="205" role="img" aria-label="Animated developer terminal">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 230" width="1040" height="230" role="img" aria-label="Anmol Handa Cyber Terminal HUD">
   <defs>
-    <linearGradient id="termTop" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="termBar" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38BDF8" />
       <stop offset="50%" stop-color="#818CF8" />
       <stop offset="100%" stop-color="#34D399" />
@@ -8,51 +8,31 @@
     <style>
       .mono { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace; }
       .titlebar { font-size: 12px; font-weight: 600; fill: #94A3B8; }
-      .prompt { font-size: 14px; font-weight: 600; }
-      .cmd { font-size: 20px; font-weight: 700; }
-      .tag { font-size: 11.5px; font-weight: 600; }
+      .side-lbl { font-size: 10.5px; font-weight: 600; fill: #64748B; }
+      .side-val { font-size: 11px; font-weight: 700; }
+      .prompt { font-size: 13.5px; font-weight: 600; }
+      .cmd { font-size: 19px; font-weight: 700; }
+      .chip { font-size: 11px; font-weight: 600; }
 
-      /* Cycle 4 lines smoothly across 16s */
-      @keyframes line1 {
-        0% { opacity: 0; }
-        2%, 22% { opacity: 1; }
-        25%, 100% { opacity: 0; }
-      }
-      @keyframes line2 {
-        0%, 24% { opacity: 0; }
-        27%, 47% { opacity: 1; }
-        50%, 100% { opacity: 0; }
-      }
-      @keyframes line3 {
-        0%, 49% { opacity: 0; }
-        52%, 72% { opacity: 1; }
-        75%, 100% { opacity: 0; }
-      }
-      @keyframes line4 {
-        0%, 74% { opacity: 0; }
-        77%, 97% { opacity: 1; }
-        100% { opacity: 0; }
-      }
-      @keyframes blink {
-        0%, 49% { opacity: 1; }
-        50%, 100% { opacity: 0; }
-      }
-      @keyframes barPulse {
-        0%, 100% { opacity: 0.7; }
-        50% { opacity: 1; }
-      }
+      @keyframes line1 { 0% { opacity: 0; } 2%, 22% { opacity: 1; } 25%, 100% { opacity: 0; } }
+      @keyframes line2 { 0%, 24% { opacity: 0; } 27%, 47% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes line3 { 0%, 49% { opacity: 0; } 52%, 72% { opacity: 1; } 75%, 100% { opacity: 0; } }
+      @keyframes line4 { 0%, 74% { opacity: 0; } 77%, 97% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes pulseBar { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+
       .l1 { animation: line1 16s infinite; }
       .l2 { animation: line2 16s infinite; }
       .l3 { animation: line3 16s infinite; }
       .l4 { animation: line4 16s infinite; }
-      .cursor { animation: blink 0.9s infinite; }
-      .accent-line { animation: barPulse 3s ease-in-out infinite; }
+      .cursor { animation: blink 0.85s infinite; }
+      .accent { animation: pulseBar 3s ease-in-out infinite; }
     </style>
     <clipPath id="typeClip">
-      <rect x="34" y="82" width="0" height="44">
+      <rect x="218" y="92" width="0" height="44">
         <animate
           attributeName="width"
-          values="0;880;880;0;0;880;880;0;0;880;880;0;0;880;880;0"
+          values="0;770;770;0;0;770;770;0;0;770;770;0;0;770;770;0"
           keyTimes="0;0.11;0.23;0.25;0.251;0.36;0.48;0.50;0.501;0.61;0.73;0.75;0.751;0.86;0.98;1"
           dur="16s"
           repeatCount="indefinite" />
@@ -60,56 +40,69 @@
     </clipPath>
   </defs>
 
-  <!-- Outer Card -->
-  <rect x="1" y="1" width="998" height="203" rx="14" fill="#0B1120" stroke="#1E293B" stroke-width="1.5" />
-  <!-- Top Accent Strip -->
-  <rect class="accent-line" x="1" y="1" width="998" height="3" rx="2" fill="url(#termTop)" />
+  <!-- Card Frame -->
+  <rect x="1" y="1" width="1038" height="228" rx="16" fill="#070C18" stroke="#1E3A5F" stroke-width="1.5" />
+  <rect class="accent" x="1" y="1" width="1038" height="3.5" rx="2" fill="url(#termBar)" />
 
-  <!-- Window Header -->
-  <rect x="2" y="4" width="996" height="34" fill="#0F172A" />
-  <line x1="1" y1="38" x2="999" y2="38" stroke="#1E293B" stroke-width="1" />
-  <circle cx="24" cy="21" r="6" fill="#EF4444" />
-  <circle cx="44" cy="21" r="6" fill="#F59E0B" />
-  <circle cx="64" cy="21" r="6" fill="#10B981" />
-  <text x="500" y="25" text-anchor="middle" class="mono titlebar">anmolhanda2002@github: ~/anmol-profile — zsh</text>
+  <!-- Window Title Bar -->
+  <rect x="2" y="4.5" width="1036" height="36" fill="#0B1324" />
+  <line x1="1" y1="40.5" x2="1039" y2="40.5" stroke="#1E293B" stroke-width="1" />
+  <circle cx="24" cy="22.5" r="5.5" fill="#EF4444" />
+  <circle cx="44" cy="22.5" r="5.5" fill="#F59E0B" />
+  <circle cx="64" cy="22.5" r="5.5" fill="#10B981" />
+  <text x="520" y="26.5" text-anchor="middle" class="mono titlebar">anmolhanda2002@ai-core: ~/workspace (branch: main)</text>
+  <rect x="928" y="12" width="90" height="20" rx="5" fill="#064E3B" />
+  <text x="973" y="25.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#34D399">● LIVE SHELL</text>
 
-  <!-- Terminal Prompt -->
-  <text x="34" y="68" class="mono prompt">
-    <tspan fill="#34D399">anmol@dev</tspan><tspan fill="#64748B">:</tspan><tspan fill="#38BDF8">~/stack</tspan><tspan fill="#94A3B8"> $ cat current_focus.txt</tspan>
+  <!-- Left Telemetry Rail -->
+  <rect x="2" y="41" width="190" height="187" fill="#09101E" />
+  <line x1="192" y1="41" x2="192" y2="228" stroke="#1E293B" stroke-width="1.2" />
+
+  <text x="20" y="66" class="mono side-lbl">STATUS</text>
+  <text x="20" y="83" class="mono side-val" fill="#34D399">● BUILD PASSING</text>
+
+  <text x="20" y="110" class="mono side-lbl">CORE STACK</text>
+  <text x="20" y="127" class="mono side-val" fill="#38BDF8">MERN + REDIS</text>
+
+  <text x="20" y="154" class="mono side-lbl">AI ENGINE</text>
+  <text x="20" y="171" class="mono side-val" fill="#A5B4FC">GEMINI / AGENTS</text>
+
+  <text x="20" y="198" class="mono side-lbl">LOCATION</text>
+  <text x="20" y="215" class="mono side-val" fill="#FBBF24">INDIA (IST)</text>
+
+  <!-- Main Console Prompt -->
+  <text x="218" y="74" class="mono prompt">
+    <tspan fill="#34D399">anmol@ai-core</tspan><tspan fill="#64748B">:</tspan><tspan fill="#38BDF8">~/profile</tspan><tspan fill="#94A3B8"> $ ./describe-engineer --live</tspan>
   </text>
 
-  <!-- Animated Typing Lines (Clipped Wipe) -->
+  <!-- Animated Typing Output -->
   <g clip-path="url(#typeClip)">
-    <text x="34" y="110" class="mono cmd l1" fill="#38BDF8">❯ Full Stack Developer | AI Engineer (MERN &amp; Multi-Agent AI)</text>
-    <text x="34" y="110" class="mono cmd l2" fill="#A5B4FC">❯ React.js • Node.js • Express • MongoDB • Redis • AWS • Docker</text>
-    <text x="34" y="110" class="mono cmd l3" fill="#34D399">❯ Building AI Image, Video &amp; Music Generation Platforms</text>
-    <text x="34" y="110" class="mono cmd l4" fill="#F472B6">❯ Architecting SaaS Billing, WHMCS Modules &amp; Scalable APIs</text>
+    <text x="218" y="120" class="mono cmd l1" fill="#38BDF8">❯ Full Stack Developer | AI Engineer (3+ Years Exp)</text>
+    <text x="218" y="120" class="mono cmd l2" fill="#A5B4FC">❯ React.js • Angular • Node.js • Express • MongoDB • Redis</text>
+    <text x="218" y="120" class="mono cmd l3" fill="#34D399">❯ Multi-Agent AI Platforms for Image, Video &amp; Music Gen</text>
+    <text x="218" y="120" class="mono cmd l4" fill="#F472B6">❯ SaaS Billing, WHMCS Modules, AWS &amp; Docker Deployments</text>
   </g>
 
-  <!-- Blinking Cursor Indicator -->
-  <rect class="cursor" x="922" y="92" width="10" height="22" rx="2" fill="#38BDF8" />
+  <!-- Blinking Cursor -->
+  <rect class="cursor" x="996" y="102" width="10" height="22" rx="2" fill="#38BDF8" />
 
-  <!-- Bottom Status Pills -->
-  <line x1="28" y1="142" x2="972" y2="142" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4" />
+  <!-- Divider & Interactive Quick-Status Chips -->
+  <line x1="214" y1="154" x2="1016" y2="154" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4" />
 
-  <g transform="translate(34, 158)">
-    <rect width="142" height="28" rx="7" fill="#0F172A" stroke="#1E3A5F" />
-    <text x="71" y="18" text-anchor="middle" fill="#38BDF8" class="mono tag">⚡ 3+ Yrs Exp</text>
-  </g>
-  <g transform="translate(190, 158)">
-    <rect width="175" height="28" rx="7" fill="#0F172A" stroke="#312E81" />
-    <text x="87.5" y="18" text-anchor="middle" fill="#A5B4FC" class="mono tag">🤖 Gemini &amp; AI Media</text>
-  </g>
-  <g transform="translate(379, 158)">
-    <rect width="176" height="28" rx="7" fill="#0F172A" stroke="#065F46" />
-    <text x="88" y="18" text-anchor="middle" fill="#34D399" class="mono tag">🔥 MERN + Redis</text>
-  </g>
-  <g transform="translate(569, 158)">
-    <rect width="194" height="28" rx="7" fill="#0F172A" stroke="#1E3A5F" />
-    <text x="97" y="18" text-anchor="middle" fill="#7DD3FC" class="mono tag">💳 SaaS &amp; WHMCS APIs</text>
-  </g>
-  <g transform="translate(777, 158)">
-    <rect width="189" height="28" rx="7" fill="#0F172A" stroke="#4C1D95" />
-    <text x="94.5" y="18" text-anchor="middle" fill="#C4B5FD" class="mono tag">🎓 B.Tech CSE 2024</text>
+  <g transform="translate(218, 174)">
+    <rect width="142" height="30" rx="7" fill="#0F172A" stroke="#1E3A5F" />
+    <text x="71" y="19" text-anchor="middle" fill="#38BDF8" class="mono chip">⚡ 3+ Yrs Prod</text>
+
+    <rect x="156" width="166" height="30" rx="7" fill="#0F172A" stroke="#312E81" />
+    <text x="239" y="19" text-anchor="middle" fill="#A5B4FC" class="mono chip">🧠 Multi-Agent AI</text>
+
+    <rect x="336" width="154" height="30" rx="7" fill="#0F172A" stroke="#065F46" />
+    <text x="413" y="19" text-anchor="middle" fill="#34D399" class="mono chip">🚀 Redis Queues</text>
+
+    <rect x="504" width="156" height="30" rx="7" fill="#0F172A" stroke="#1E3A5F" />
+    <text x="582" y="19" text-anchor="middle" fill="#7DD3FC" class="mono chip">💳 SaaS &amp; WHMCS</text>
+
+    <rect x="674" width="128" height="30" rx="7" fill="#0F172A" stroke="#78350F" />
+    <text x="738" y="19" text-anchor="middle" fill="#FBBF24" class="mono chip">🎓 B.Tech CSE</text>
   </g>
 </svg>

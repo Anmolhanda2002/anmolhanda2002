@@ -1,40 +1,17 @@
-<!-- =========================================================
-     Anmol Handa (@Anmolhanda2002) — Fully Animated Profile
-     Zero external broken stats • Automated via GitHub Actions
-========================================================= -->
+<!-- ==================================================================
+     Anmol Handa (@Anmolhanda2002) — Cyber-AI Command Center Profile
+     100% Self-Hosted Animated SVGs + Automated GitHub Actions Sync
+================================================================== -->
 
 <div align="center">
 
-<img src="./assets/hero-banner.svg" width="100%" alt="Anmol Handa — Full Stack Developer and AI Engineer" />
+<img src="./assets/hero-banner.svg" width="100%" alt="Anmol Handa — Full Stack Developer and AI Engineer Command HUD" />
 
 <br />
 
-<img src="./assets/typing-terminal.svg" width="96%" alt="Animated Developer Terminal" />
+<img src="./assets/typing-terminal.svg" width="98%" alt="Animated Cyber Terminal HUD" />
 
-</div>
-
----
-
-## 👋 About Me
-
-Full Stack Developer &amp; AI Engineer specializing in the **MERN stack**, **SaaS workflows**, and **Generative AI platforms**. Experienced in building responsive React.js interfaces, Node.js &amp; Express.js REST APIs, Redis-backed asynchronous processing, WHMCS billing automation, and AI-powered image, video, and music generation systems.
-
-- 🔭 Currently working as a **Full Stack Developer** at **High Tech Set Project Private Ltd.** (Chandigarh, India) — building multi-agent AI image, video &amp; music workflows
-- 🧩 Previously **MERN Stack Developer** at **WHMCS Smarters Pvt. Ltd.** (Mohali) &amp; **Hari Om Private Ltd.** (Panchkula)
-- 🤖 Building **Gemini-powered AI media workflows**, **Redis async pipelines**, and **scalable SaaS backends**
-- 🎓 **B.Tech in Computer Science &amp; Engineering** — IK Gujral Punjab Technical University (2020–2024) | Full Stack Developer Certification — Excellence Technology
-- 💬 Ask me about **React.js, Node.js, Express.js, MongoDB, Redis, WHMCS, Gemini API, Docker, and AWS**
-- 📫 Reach me at **[handaanmol073@gmail.com](mailto:handaanmol073@gmail.com)**
-
-<div align="center">
-  <img src="./assets/about-architecture.svg" width="100%" alt="End-to-End Engineering Architecture" />
-</div>
-
----
-
-## 🌐 Connect With Me
-
-<div align="center">
+<br /><br />
 
 <a href="mailto:handaanmol073@gmail.com">
   <img src="https://img.shields.io/badge/Gmail-handaanmol073%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Anmol Handa" />
@@ -45,15 +22,38 @@ Full Stack Developer &amp; AI Engineer specializing in the **MERN stack**, **Saa
 <a href="https://github.com/Anmolhanda2002">
   <img src="https://img.shields.io/badge/GitHub-Anmolhanda2002-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Profile" />
 </a>
+<img src="https://komarev.com/ghpvc/?username=Anmolhanda2002&label=Profile%20Views&color=0EA5E9&style=for-the-badge" alt="Profile Views" />
 
 </div>
 
----
-
-## 🛠️ Tech Stack
+<br />
 
 <div align="center">
-  <img src="./assets/tech-stack.svg" width="100%" alt="Technical Skills Matrix" />
+  <img src="./assets/divider.svg" width="100%" alt="" />
+</div>
+
+## ⚡ Engineer Brief &amp; System Architecture
+
+> **Full Stack Developer &amp; AI Engineer** specializing in the **MERN stack**, **Redis-backed asynchronous processing**, **SaaS billing automation**, and **multi-agent Generative AI platforms**. Experienced in translating product requirements into scalable React.js interfaces, resilient Node.js/Express APIs, and end-to-end AI image, video, and music workflows.
+
+- 🔭 **Current Role:** Full Stack Developer at **High Tech Set Project Private Ltd.** *(Chandigarh, India)* — architecting multi-agent AI image, video &amp; music generation workflows with React.js &amp; Redis
+- 🧩 **Prior Experience:** MERN Stack Developer at **WHMCS Smarters Pvt. Ltd.** *(Mohali)* &amp; **Hari Om Private Ltd.** *(Panchkula)*
+- 🎓 **Education:** B.Tech in Computer Science &amp; Engineering — *IK Gujral Punjab Technical University (2020–2024)* | Certified Full Stack Developer — *Excellence Technology*
+- 🤝 **Open To:** Full-Stack Engineering, AI Product Engineering, Backend &amp; SaaS Architecture roles
+- 📫 **Direct Contact:** **[handaanmol073@gmail.com](mailto:handaanmol073@gmail.com)**
+
+<div align="center">
+  <img src="./assets/about-architecture.svg" width="100%" alt="End-to-End Engineering Architecture Blueprint" />
+</div>
+
+<div align="center">
+  <img src="./assets/divider.svg" width="100%" alt="" />
+</div>
+
+## 🛠️ Technical Arsenal
+
+<div align="center">
+  <img src="./assets/tech-stack.svg" width="100%" alt="Technical Arsenal and Production Capabilities" />
 </div>
 
 <div align="center">
@@ -76,54 +76,50 @@ Full Stack Developer &amp; AI Engineer specializing in the **MERN stack**, **Saa
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
 </div>
 
----
-
-## 💼 Experience &amp; Education
-
 <div align="center">
-  <img src="./assets/experience-timeline.svg" width="100%" alt="Experience and Education Timeline" />
+  <br />
+  <img src="./assets/divider.svg" width="100%" alt="" />
 </div>
-
----
 
 ## 🚀 Featured Projects
 
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <h3>🎨 AI Image Creation Website</h3>
-      <p>Gemini-powered image generation workflow with structured prompt inputs, generation settings, configuration controls, live image previews, and generated-output handling.</p>
-      <p><strong>Stack:</strong> React.js, Node.js, Gemini API, REST APIs</p>
-    </td>
-    <td width="33%" valign="top">
-      <h3>📋 Attendance Management System</h3>
-      <p>Role-based attendance platform with secure authentication, employee &amp; student records, attendance tracking, admin controls, reporting dashboards, and export-ready data.</p>
-      <p><strong>Stack:</strong> MongoDB, Express.js, React.js, Node.js</p>
-    </td>
-    <td width="33%" valign="top">
-      <h3>💬 Real-Time Chat Application</h3>
-      <p>Full-stack messaging app featuring authentication, message handling, conversation lists, user profile views, reusable UI components, and a scalable backend API.</p>
-      <p><strong>Stack:</strong> React.js, Node.js, Express.js, MongoDB</p>
-    </td>
-  </tr>
-</table>
-
-<p align="center">
+<div align="center">
+  <img src="./assets/projects-showcase.svg" width="100%" alt="Featured Projects Showcase" />
+  <br /><br />
   <a href="https://github.com/Anmolhanda2002?tab=repositories">
     <img src="https://img.shields.io/badge/Explore_All_Repositories-Anmolhanda2002-0EA5E9?style=for-the-badge&logo=github&logoColor=white" alt="Explore Repositories" />
   </a>
-</p>
-
----
-
-## 📊 GitHub Analytics (Auto-Updated Daily)
-
-<div align="center">
-  <img src="./assets/github-stats.svg" width="52%" alt="Anmol Handa GitHub Stats" />
-  <img src="./assets/top-langs.svg" width="45%" alt="Anmol Handa Most Used Languages" />
 </div>
 
----
+<div align="center">
+  <br />
+  <img src="./assets/divider.svg" width="100%" alt="" />
+</div>
+
+## 💼 Career Roadmap &amp; Credentials
+
+<div align="center">
+  <img src="./assets/experience-timeline.svg" width="100%" alt="Career Roadmap and Academic Credentials" />
+</div>
+
+<div align="center">
+  <br />
+  <img src="./assets/divider.svg" width="100%" alt="" />
+</div>
+
+## 📊 Live GitHub Telemetry &amp; Contribution Pulse
+
+<div align="center">
+  <img src="./assets/github-stats.svg" width="52%" alt="Anmol Handa GitHub Telemetry" />
+  <img src="./assets/top-langs.svg" width="45%" alt="Anmol Handa Language Telemetry" />
+  <br /><br />
+  <img src="./assets/activity-pulse.svg" width="98%" alt="52-Week Contribution Velocity Waveform" />
+</div>
+
+<div align="center">
+  <br />
+  <img src="./assets/divider.svg" width="100%" alt="" />
+</div>
 
 ## 🐍 Contribution Snake
 
@@ -131,20 +127,12 @@ Full Stack Developer &amp; AI Engineer specializing in the **MERN stack**, **Saa
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/snake-light.svg" />
-    <img src="./assets/snake-dark.svg" width="96%" alt="Contribution Snake Animation" />
+    <img src="./assets/snake-dark.svg" width="98%" alt="Contribution Snake Animation" />
   </picture>
 </div>
 
----
-
-## 👀 Profile Views &amp; Closing
+<br />
 
 <div align="center">
-
-<img src="https://komarev.com/ghpvc/?username=Anmolhanda2002&label=Profile%20Views&color=0EA5E9&style=for-the-badge" alt="Profile Views" />
-
-<br /><br />
-
-<img src="./assets/footer-wave.svg" width="100%" alt="Thanks for visiting Anmol Handa's profile" />
-
+  <img src="./assets/footer-wave.svg" width="100%" alt="Anmol Handa Footer Banner" />
 </div>

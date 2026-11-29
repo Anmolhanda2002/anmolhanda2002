@@ -1,90 +1,141 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" role="img" aria-label="Anmol Handa Technical Skills Matrix">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 365" width="1040" height="365" role="img" aria-label="Anmol Handa High-Tech Skills Matrix">
   <defs>
     <style>
-      .sans { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
       .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
-      .cat { font-size: 13px; font-weight: 700; letter-spacing: 0.4px; }
-      .chip { font-size: 11.5px; font-weight: 600; }
-      @keyframes shimmer {
-        0%, 100% { opacity: 0.55; }
-        50% { opacity: 1; }
-      }
-      .dot-a { animation: shimmer 2.2s ease-in-out infinite; }
-      .dot-b { animation: shimmer 2.2s ease-in-out 0.5s infinite; }
-      .dot-c { animation: shimmer 2.2s ease-in-out 1.0s infinite; }
-      .dot-d { animation: shimmer 2.2s ease-in-out 1.5s infinite; }
+      .cat { font-size: 12.5px; font-weight: 700; letter-spacing: 0.5px; }
+      .chip { font-size: 11px; font-weight: 600; }
+      @keyframes pulseLed { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+      @keyframes eq1 { 0%, 100% { height: 6px; y: 18px; } 50% { height: 18px; y: 6px; } }
+      @keyframes eq2 { 0%, 100% { height: 14px; y: 10px; } 50% { height: 7px; y: 17px; } }
+      @keyframes eq3 { 0%, 100% { height: 10px; y: 14px; } 50% { height: 20px; y: 4px; } }
+      .d1 { animation: pulseLed 2.1s ease-in-out infinite; }
+      .d2 { animation: pulseLed 2.1s ease-in-out 0.45s infinite; }
+      .d3 { animation: pulseLed 2.1s ease-in-out 0.9s infinite; }
+      .d4 { animation: pulseLed 2.1s ease-in-out 1.35s infinite; }
+      .d5 { animation: pulseLed 2.1s ease-in-out 1.8s infinite; }
+      .b1 { animation: eq1 1.4s ease-in-out infinite; }
+      .b2 { animation: eq2 1.2s ease-in-out infinite; }
+      .b3 { animation: eq3 1.6s ease-in-out infinite; }
     </style>
   </defs>
 
-  <rect x="1" y="1" width="998" height="318" rx="16" fill="#0B1120" stroke="#1E293B" stroke-width="1.5" />
-  <text x="28" y="34" class="mono" font-size="13" font-weight="700" fill="#38BDF8">🛠️ TECHNICAL SKILLS &amp; ENGINEERING STACK</text>
-  <text x="972" y="34" text-anchor="end" class="mono" font-size="11.5" fill="#64748B">Production-tested across SaaS &amp; AI platforms</text>
+  <rect x="1" y="1" width="1038" height="363" rx="16" fill="#070C18" stroke="#1E3A5F" stroke-width="1.5" />
 
-  <!-- Row 1: Frontend -->
-  <g transform="translate(28, 54)">
-    <rect width="944" height="48" rx="10" fill="#0F172A" stroke="#1E3A5F" stroke-width="1.2" />
-    <circle class="dot-a" cx="20" cy="24" r="4.5" fill="#38BDF8" />
-    <text x="34" y="28" class="mono cat" fill="#38BDF8">FRONTEND</text>
-    <g transform="translate(155, 11)">
-      <rect width="78" height="26" rx="6" fill="#082F49" /><text x="39" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">React.js</text>
-      <rect x="86" width="72" height="26" rx="6" fill="#082F49" /><text x="122" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">Angular</text>
-      <rect x="166" width="102" height="26" rx="6" fill="#082F49" /><text x="217" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">React Native</text>
-      <rect x="276" width="90" height="26" rx="6" fill="#082F49" /><text x="321" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">JavaScript</text>
-      <rect x="374" width="104" height="26" rx="6" fill="#082F49" /><text x="426" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">Tailwind CSS</text>
-      <rect x="486" width="96" height="26" rx="6" fill="#082F49" /><text x="534" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">Material UI</text>
-      <rect x="590" width="84" height="26" rx="6" fill="#082F49" /><text x="632" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">Bootstrap</text>
-      <rect x="682" width="84" height="26" rx="6" fill="#082F49" /><text x="724" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">Three.js</text>
+  <!-- Corner Brackets -->
+  <g stroke="#818CF8" stroke-width="1.8" fill="none" opacity="0.7">
+    <path d="M12 28 V12 H28" />
+    <path d="M1012 12 H1028 V28" />
+    <path d="M12 337 V353 H28" />
+    <path d="M1012 353 H1028 V337" />
+  </g>
+
+  <text x="30" y="38" class="mono" font-size="13" font-weight="700" fill="#38BDF8">🛠️ TECHNICAL ARSENAL &amp; PRODUCTION CAPABILITIES</text>
+  <text x="1010" y="38" text-anchor="end" class="mono" font-size="11.5" fill="#64748B">FULL-STACK • ASYNC • GENERATIVE AI • CLOUD</text>
+
+  <!-- Row 1: Frontend & 3D -->
+  <g transform="translate(30, 56)">
+    <rect width="980" height="50" rx="10" fill="#0B1324" stroke="#1E3A5F" stroke-width="1.2" />
+    <circle class="d1" cx="20" cy="25" r="4.5" fill="#38BDF8" />
+    <text x="34" y="29" class="mono cat" fill="#38BDF8">FRONTEND</text>
+    <g transform="translate(142, 12)">
+      <rect width="74" height="26" rx="6" fill="#082F49" /><text x="37" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">React.js</text>
+      <rect x="81" width="68" height="26" rx="6" fill="#082F49" /><text x="115" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">Angular</text>
+      <rect x="156" width="96" height="26" rx="6" fill="#082F49" /><text x="204" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">React Native</text>
+      <rect x="259" width="84" height="26" rx="6" fill="#082F49" /><text x="301" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">JavaScript</text>
+      <rect x="350" width="96" height="26" rx="6" fill="#082F49" /><text x="398" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">Tailwind CSS</text>
+      <rect x="453" width="90" height="26" rx="6" fill="#082F49" /><text x="498" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">Material UI</text>
+      <rect x="550" width="78" height="26" rx="6" fill="#082F49" /><text x="589" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">Bootstrap</text>
+      <rect x="635" width="76" height="26" rx="6" fill="#082F49" /><text x="673" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">Three.js</text>
+      <rect x="718" width="78" height="26" rx="6" fill="#082F49" /><text x="757" y="17" text-anchor="middle" fill="#E0F2FE" class="mono chip">HTML/CSS</text>
+    </g>
+    <g transform="translate(948, 12)" fill="#38BDF8">
+      <rect class="b1" x="0" y="10" width="4" height="14" rx="1.5" />
+      <rect class="b2" x="7" y="6" width="4" height="18" rx="1.5" />
+      <rect class="b3" x="14" y="12" width="4" height="12" rx="1.5" />
     </g>
   </g>
 
   <!-- Row 2: Backend & SaaS -->
-  <g transform="translate(28, 112)">
-    <rect width="944" height="48" rx="10" fill="#0F172A" stroke="#312E81" stroke-width="1.2" />
-    <circle class="dot-b" cx="20" cy="24" r="4.5" fill="#818CF8" />
-    <text x="34" y="28" class="mono cat" fill="#A5B4FC">BACKEND</text>
-    <g transform="translate(155, 11)">
-      <rect width="78" height="26" rx="6" fill="#1E1B4B" /><text x="39" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">Node.js</text>
-      <rect x="86" width="92" height="26" rx="6" fill="#1E1B4B" /><text x="132" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">Express.js</text>
-      <rect x="186" width="86" height="26" rx="6" fill="#1E1B4B" /><text x="229" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">REST APIs</text>
-      <rect x="280" width="72" height="26" rx="6" fill="#1E1B4B" /><text x="316" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">Django</text>
-      <rect x="360" width="76" height="26" rx="6" fill="#1E1B4B" /><text x="398" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">Laravel</text>
-      <rect x="444" width="68" height="26" rx="6" fill="#1E1B4B" /><text x="478" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">WHMCS</text>
-      <rect x="520" width="90" height="26" rx="6" fill="#1E1B4B" /><text x="565" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">WordPress</text>
-      <rect x="618" width="148" height="26" rx="6" fill="#1E1B4B" /><text x="692" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">API Integrations</text>
+  <g transform="translate(30, 114)">
+    <rect width="980" height="50" rx="10" fill="#0B1324" stroke="#312E81" stroke-width="1.2" />
+    <circle class="d2" cx="20" cy="25" r="4.5" fill="#818CF8" />
+    <text x="34" y="29" class="mono cat" fill="#A5B4FC">BACKEND</text>
+    <g transform="translate(142, 12)">
+      <rect width="74" height="26" rx="6" fill="#1E1B4B" /><text x="37" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">Node.js</text>
+      <rect x="81" width="88" height="26" rx="6" fill="#1E1B4B" /><text x="125" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">Express.js</text>
+      <rect x="176" width="82" height="26" rx="6" fill="#1E1B4B" /><text x="217" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">REST APIs</text>
+      <rect x="265" width="68" height="26" rx="6" fill="#1E1B4B" /><text x="299" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">Django</text>
+      <rect x="340" width="72" height="26" rx="6" fill="#1E1B4B" /><text x="376" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">Laravel</text>
+      <rect x="419" width="66" height="26" rx="6" fill="#1E1B4B" /><text x="452" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">WHMCS</text>
+      <rect x="492" width="86" height="26" rx="6" fill="#1E1B4B" /><text x="535" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">WordPress</text>
+      <rect x="585" width="124" height="26" rx="6" fill="#1E1B4B" /><text x="647" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">SaaS Billing</text>
+      <rect x="716" width="80" height="26" rx="6" fill="#1E1B4B" /><text x="756" y="17" text-anchor="middle" fill="#E0E7FF" class="mono chip">Webhooks</text>
+    </g>
+    <g transform="translate(948, 12)" fill="#818CF8">
+      <rect class="b2" x="0" y="10" width="4" height="14" rx="1.5" />
+      <rect class="b3" x="7" y="6" width="4" height="18" rx="1.5" />
+      <rect class="b1" x="14" y="12" width="4" height="12" rx="1.5" />
     </g>
   </g>
 
-  <!-- Row 3: Databases & Async -->
-  <g transform="translate(28, 170)">
-    <rect width="944" height="48" rx="10" fill="#0F172A" stroke="#065F46" stroke-width="1.2" />
-    <circle class="dot-c" cx="20" cy="24" r="4.5" fill="#34D399" />
-    <text x="34" y="28" class="mono cat" fill="#34D399">DATA &amp; AI</text>
-    <g transform="translate(155, 11)">
-      <rect width="78" height="26" rx="6" fill="#064E3B" /><text x="39" y="17" text-anchor="middle" fill="#D1FAE5" class="mono chip">MongoDB</text>
-      <rect x="86" width="56" height="26" rx="6" fill="#064E3B" /><text x="114" y="17" text-anchor="middle" fill="#D1FAE5" class="mono chip">SQL</text>
-      <rect x="150" width="64" height="26" rx="6" fill="#064E3B" /><text x="182" y="17" text-anchor="middle" fill="#D1FAE5" class="mono chip">Redis</text>
-      <rect x="222" width="104" height="26" rx="6" fill="#064E3B" /><text x="274" y="17" text-anchor="middle" fill="#D1FAE5" class="mono chip">Gemini API</text>
-      <rect x="334" width="114" height="26" rx="6" fill="#064E3B" /><text x="391" y="17" text-anchor="middle" fill="#D1FAE5" class="mono chip">Generative AI</text>
-      <rect x="456" width="144" height="26" rx="6" fill="#064E3B" /><text x="528" y="17" text-anchor="middle" fill="#D1FAE5" class="mono chip">AI Media Workflows</text>
-      <rect x="608" width="158" height="26" rx="6" fill="#064E3B" /><text x="687" y="17" text-anchor="middle" fill="#D1FAE5" class="mono chip">Async Processing</text>
+  <!-- Row 3: AI & Multi-Agent -->
+  <g transform="translate(30, 172)">
+    <rect width="980" height="50" rx="10" fill="#0B1324" stroke="#065F46" stroke-width="1.2" />
+    <circle class="d3" cx="20" cy="25" r="4.5" fill="#34D399" />
+    <text x="34" y="29" class="mono cat" fill="#34D399">GEN-AI</text>
+    <g transform="translate(142, 12)">
+      <rect width="102" height="26" rx="6" fill="#064E3B" /><text x="51" y="17" text-anchor="middle" fill="#D1FAE5" class="mono chip">Gemini API</text>
+      <rect x="110" width="112" height="26" rx="6" fill="#064E3B" /><text x="166" y="17" text-anchor="middle" fill="#D1FAE5" class="mono chip">Generative AI</text>
+      <rect x="230" width="142" height="26" rx="6" fill="#064E3B" /><text x="301" y="17" text-anchor="middle" fill="#D1FAE5" class="mono chip">Multi-Agent AI</text>
+      <rect x="380" width="152" height="26" rx="6" fill="#064E3B" /><text x="456" y="17" text-anchor="middle" fill="#D1FAE5" class="mono chip">AI Media Pipelines</text>
+      <rect x="540" width="128" height="26" rx="6" fill="#064E3B" /><text x="604" y="17" text-anchor="middle" fill="#D1FAE5" class="mono chip">ML Fundamentals</text>
+      <rect x="676" width="120" height="26" rx="6" fill="#064E3B" /><text x="736" y="17" text-anchor="middle" fill="#D1FAE5" class="mono chip">Prompt Studio</text>
+    </g>
+    <g transform="translate(948, 12)" fill="#34D399">
+      <rect class="b3" x="0" y="10" width="4" height="14" rx="1.5" />
+      <rect class="b1" x="7" y="6" width="4" height="18" rx="1.5" />
+      <rect class="b2" x="14" y="12" width="4" height="12" rx="1.5" />
     </g>
   </g>
 
-  <!-- Row 4: Cloud & DevOps -->
-  <g transform="translate(28, 228)">
-    <rect width="944" height="48" rx="10" fill="#0F172A" stroke="#78350F" stroke-width="1.2" />
-    <circle class="dot-d" cx="20" cy="24" r="4.5" fill="#F59E0B" />
-    <text x="34" y="28" class="mono cat" fill="#FBBF24">CLOUD &amp; OPS</text>
-    <g transform="translate(155, 11)">
-      <rect width="58" height="26" rx="6" fill="#451A03" /><text x="29" y="17" text-anchor="middle" fill="#FEF3C7" class="mono chip">AWS</text>
-      <rect x="66" width="72" height="26" rx="6" fill="#451A03" /><text x="102" y="17" text-anchor="middle" fill="#FEF3C7" class="mono chip">Docker</text>
-      <rect x="146" width="58" height="26" rx="6" fill="#451A03" /><text x="175" y="17" text-anchor="middle" fill="#FEF3C7" class="mono chip">Git</text>
-      <rect x="212" width="130" height="26" rx="6" fill="#451A03" /><text x="277" y="17" text-anchor="middle" fill="#FEF3C7" class="mono chip">Cloud Deployment</text>
-      <rect x="350" width="102" height="26" rx="6" fill="#451A03" /><text x="401" y="17" text-anchor="middle" fill="#FEF3C7" class="mono chip">API Testing</text>
-      <rect x="460" width="152" height="26" rx="6" fill="#451A03" /><text x="536" y="17" text-anchor="middle" fill="#FEF3C7" class="mono chip">Prod Debugging</text>
-      <rect x="620" width="146" height="26" rx="6" fill="#451A03" /><text x="693" y="17" text-anchor="middle" fill="#FEF3C7" class="mono chip">Responsive UI</text>
+  <!-- Row 4: Databases & State -->
+  <g transform="translate(30, 230)">
+    <rect width="980" height="50" rx="10" fill="#0B1324" stroke="#831843" stroke-width="1.2" />
+    <circle class="d4" cx="20" cy="25" r="4.5" fill="#F472B6" />
+    <text x="34" y="29" class="mono cat" fill="#F472B6">DATA/STATE</text>
+    <g transform="translate(142, 12)">
+      <rect width="84" height="26" rx="6" fill="#500724" /><text x="42" y="17" text-anchor="middle" fill="#FCE7F3" class="mono chip">MongoDB</text>
+      <rect x="92" width="64" height="26" rx="6" fill="#500724" /><text x="124" y="17" text-anchor="middle" fill="#FCE7F3" class="mono chip">SQL</text>
+      <rect x="164" width="76" height="26" rx="6" fill="#500724" /><text x="202" y="17" text-anchor="middle" fill="#FCE7F3" class="mono chip">Redis</text>
+      <rect x="248" width="164" height="26" rx="6" fill="#500724" /><text x="330" y="17" text-anchor="middle" fill="#FCE7F3" class="mono chip">State Management</text>
+      <rect x="420" width="174" height="26" rx="6" fill="#500724" /><text x="507" y="17" text-anchor="middle" fill="#FCE7F3" class="mono chip">Async Processing</text>
+      <rect x="602" width="194" height="26" rx="6" fill="#500724" /><text x="699" y="17" text-anchor="middle" fill="#FCE7F3" class="mono chip">Lifecycle Automation</text>
+    </g>
+    <g transform="translate(948, 12)" fill="#F472B6">
+      <rect class="b1" x="0" y="10" width="4" height="14" rx="1.5" />
+      <rect class="b3" x="7" y="6" width="4" height="18" rx="1.5" />
+      <rect class="b2" x="14" y="12" width="4" height="12" rx="1.5" />
     </g>
   </g>
 
-  <text x="28" y="301" class="mono" font-size="11" fill="#64748B">Core Focus: End-to-end MERN &amp; AI systems • State Management • Clean Architecture • Production Reliability</text>
+  <!-- Row 5: Cloud & DevOps -->
+  <g transform="translate(30, 288)">
+    <rect width="980" height="50" rx="10" fill="#0B1324" stroke="#78350F" stroke-width="1.2" />
+    <circle class="d5" cx="20" cy="25" r="4.5" fill="#F59E0B" />
+    <text x="34" y="29" class="mono cat" fill="#FBBF24">CLOUD/OPS</text>
+    <g transform="translate(142, 12)">
+      <rect width="64" height="26" rx="6" fill="#451A03" /><text x="32" y="17" text-anchor="middle" fill="#FEF3C7" class="mono chip">AWS</text>
+      <rect x="72" width="78" height="26" rx="6" fill="#451A03" /><text x="111" y="17" text-anchor="middle" fill="#FEF3C7" class="mono chip">Docker</text>
+      <rect x="158" width="64" height="26" rx="6" fill="#451A03" /><text x="190" y="17" text-anchor="middle" fill="#FEF3C7" class="mono chip">Git</text>
+      <rect x="230" width="138" height="26" rx="6" fill="#451A03" /><text x="299" y="17" text-anchor="middle" fill="#FEF3C7" class="mono chip">Cloud Deployment</text>
+      <rect x="376" width="108" height="26" rx="6" fill="#451A03" /><text x="430" y="17" text-anchor="middle" fill="#FEF3C7" class="mono chip">API Testing</text>
+      <rect x="492" width="154" height="26" rx="6" fill="#451A03" /><text x="569" y="17" text-anchor="middle" fill="#FEF3C7" class="mono chip">Prod Debugging</text>
+      <rect x="654" width="142" height="26" rx="6" fill="#451A03" /><text x="725" y="17" text-anchor="middle" fill="#FEF3C7" class="mono chip">Responsive UI</text>
+    </g>
+    <g transform="translate(948, 12)" fill="#FBBF24">
+      <rect class="b2" x="0" y="10" width="4" height="14" rx="1.5" />
+      <rect class="b1" x="7" y="6" width="4" height="18" rx="1.5" />
+      <rect class="b3" x="14" y="12" width="4" height="12" rx="1.5" />
+    </g>
+  </g>
 </svg>

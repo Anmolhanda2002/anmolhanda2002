@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 285" width="1040" height="285" role="img" aria-label="Anmol Handa Featured Projects Showcase">
+  <defs>
+    <style>
+      .sans { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+      .ptitle { font-size: 16.5px; font-weight: 700; fill: #F8FAFC; }
+      .pdesc { font-size: 12.2px; fill: #94A3B8; }
+      .pbadge { font-size: 10.5px; font-weight: 600; }
+      @keyframes pulseGlow { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      @keyframes spinSpark { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes barMove { 0%, 100% { transform: scaleY(0.5); } 50% { transform: scaleY(1); } }
+      .live-dot { animation: pulseGlow 2s ease-in-out infinite; }
+      .spark { transform-origin: 274px 40px; animation: spinSpark 10s linear infinite; }
+      .ch1 { transform-box: fill-box; transform-origin: bottom; animation: barMove 1.4s ease-in-out infinite; }
+      .ch2 { transform-box: fill-box; transform-origin: bottom; animation: barMove 1.4s ease-in-out 0.35s infinite; }
+      .ch3 { transform-box: fill-box; transform-origin: bottom; animation: barMove 1.4s ease-in-out 0.7s infinite; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1038" height="283" rx="16" fill="#070C18" stroke="#1E3A5F" stroke-width="1.5" />
+
+  <g stroke="#34D399" stroke-width="1.8" fill="none" opacity="0.7">
+    <path d="M12 28 V12 H28" />
+    <path d="M1012 12 H1028 V28" />
+    <path d="M12 257 V273 H28" />
+    <path d="M1012 273 H1028 V257" />
+  </g>
+
+  <text x="30" y="38" class="mono" font-size="13" font-weight="700" fill="#34D399">🚀 FEATURED PRODUCTION &amp; FULL-STACK PROJECTS</text>
+  <text x="1010" y="38" text-anchor="end" class="mono" font-size="11.5" fill="#64748B">AI MEDIA • RBAC SAAS • REAL-TIME SYSTEMS</text>
+
+  <!-- Project 1: AI Image Creation Website -->
+  <g transform="translate(30, 56)">
+    <rect width="312" height="205" rx="14" fill="#0B1324" stroke="#065F46" stroke-width="1.4" />
+    <rect width="312" height="4" rx="2" fill="#34D399" />
+
+    <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" fill="#34D399">PROJECT // 01</text>
+    <g class="spark">
+      <circle cx="274" cy="40" r="14" fill="none" stroke="#34D399" stroke-width="1.2" stroke-dasharray="4 4" />
+    </g>
+    <text x="274" y="45" text-anchor="middle" font-size="14">🎨</text>
+
+    <text x="18" y="54" class="sans ptitle">AI Image Creation Website</text>
+    <text x="18" y="82" class="sans pdesc">Gemini-powered image generation workflow</text>
+    <text x="18" y="100" class="sans pdesc">with structured prompt inputs, generation</text>
+    <text x="18" y="118" class="sans pdesc">settings, config controls, live previews,</text>
+    <text x="18" y="136" class="sans pdesc">&amp; end-to-end generated-output handling.</text>
+
+    <rect x="18" y="158" width="84" height="22" rx="6" fill="#064E3B" />
+    <text x="60" y="173" text-anchor="middle" fill="#34D399" class="mono pbadge">Gemini AI</text>
+    <rect x="109" y="158" width="76" height="22" rx="6" fill="#064E3B" />
+    <text x="147" y="173" text-anchor="middle" fill="#34D399" class="mono pbadge">React.js</text>
+    <rect x="192" y="158" width="98" height="22" rx="6" fill="#064E3B" />
+    <text x="241" y="173" text-anchor="middle" fill="#6EE7B7" class="mono pbadge">Node / REST</text>
+  </g>
+
+  <!-- Project 2: Attendance Management System -->
+  <g transform="translate(364, 56)">
+    <rect width="312" height="205" rx="14" fill="#0B1324" stroke="#1E3A5F" stroke-width="1.4" />
+    <rect width="312" height="4" rx="2" fill="#38BDF8" />
+
+    <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" fill="#38BDF8">PROJECT // 02</text>
+    <!-- Animated mini bar chart -->
+    <g transform="translate(260, 26)" fill="#38BDF8">
+      <rect class="ch1" x="0" y="10" width="5" height="16" rx="1.5" />
+      <rect class="ch2" x="8" y="4" width="5" height="22" rx="1.5" />
+      <rect class="ch3" x="16" y="8" width="5" height="18" rx="1.5" />
+    </g>
+
+    <text x="18" y="54" class="sans ptitle">Attendance Management</text>
+    <text x="18" y="82" class="sans pdesc">Role-based attendance platform with</text>
+    <text x="18" y="100" class="sans pdesc">secure access, employee &amp; student records,</text>
+    <text x="18" y="118" class="sans pdesc">real-time marking, admin dashboards,</text>
+    <text x="18" y="136" class="sans pdesc">&amp; export-ready reporting workflows.</text>
+
+    <rect x="18" y="158" width="84" height="22" rx="6" fill="#082F49" />
+    <text x="60" y="173" text-anchor="middle" fill="#38BDF8" class="mono pbadge">MERN Stack</text>
+    <rect x="109" y="158" width="80" height="22" rx="6" fill="#082F49" />
+    <text x="149" y="173" text-anchor="middle" fill="#38BDF8" class="mono pbadge">RBAC Auth</text>
+    <rect x="196" y="158" width="94" height="22" rx="6" fill="#082F49" />
+    <text x="243" y="173" text-anchor="middle" fill="#7DD3FC" class="mono pbadge">Analytics</text>
+  </g>
+
+  <!-- Project 3: Real-Time Chat Application -->
+  <g transform="translate(698, 56)">
+    <rect width="312" height="205" rx="14" fill="#0B1324" stroke="#312E81" stroke-width="1.4" />
+    <rect width="312" height="4" rx="2" fill="#818CF8" />
+
+    <text x="18" y="28" class="mono" font-size="10.5" font-weight="700" fill="#A5B4FC">PROJECT // 03</text>
+    <circle class="live-dot" cx="274" cy="38" r="6" fill="#A5B4FC" />
+    <circle cx="274" cy="38" r="12" fill="none" stroke="#818CF8" stroke-width="1.2" opacity="0.5" />
+
+    <text x="18" y="54" class="sans ptitle">Real-Time Chat Application</text>
+    <text x="18" y="82" class="sans pdesc">Full-stack messaging platform featuring</text>
+    <text x="18" y="100" class="sans pdesc">authentication, message handling,</text>
+    <text x="18" y="118" class="sans pdesc">conversation lists, user profile views,</text>
+    <text x="18" y="136" class="sans pdesc">&amp; reusable modular API architecture.</text>
+
+    <rect x="18" y="158" width="84" height="22" rx="6" fill="#1E1B4B" />
+    <text x="60" y="173" text-anchor="middle" fill="#A5B4FC" class="mono pbadge">React.js</text>
+    <rect x="109" y="158" width="90" height="22" rx="6" fill="#1E1B4B" />
+    <text x="154" y="173" text-anchor="middle" fill="#A5B4FC" class="mono pbadge">Node / API</text>
+    <rect x="206" y="158" width="84" height="22" rx="6" fill="#1E1B4B" />
+    <text x="248" y="173" text-anchor="middle" fill="#C4B5FD" class="mono pbadge">MongoDB</text>
+  </g>
+</svg>

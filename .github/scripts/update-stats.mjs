@@ -25,8 +25,10 @@ function computeStreaks(weeks = []) {
   const days = weeks.flatMap((w) => w.contributionDays || []);
   let longest = 0;
   let running = 0;
+  let activeDays = 0;
   for (const d of days) {
     if (d.contributionCount > 0) {
+      activeDays += 1;
       running += 1;
       if (running > longest) longest = running;
     } else {
@@ -38,13 +40,16 @@ function computeStreaks(weeks = []) {
     if (days[i].contributionCount > 0) {
       current += 1;
     } else if (i === days.length - 1) {
-      // Allow today to still have 0 contributions without breaking yesterday's streak
       continue;
     } else {
       break;
     }
   }
-  return { current, longest };
+  const weeklyTotals = weeks.map((w) =>
+    (w.contributionDays || []).reduce((sum, d) => sum + (d.contributionCount || 0), 0)
+  );
+  const peakWeek = weeklyTotals.length ? Math.max(...weeklyTotals) : 0;
+  return { current, longest, activeDays, weeklyTotals, peakWeek };
 }
 
 async function fetchGitHubStats(login, token) {
@@ -159,6 +164,9 @@ async function fetchGitHubStats(login, token) {
     totalContributions,
     currentStreak: streaks.current,
     longestStreak: streaks.longest,
+    activeDays: streaks.activeDays,
+    peakWeek: streaks.peakWeek,
+    weeklyTotals: streaks.weeklyTotals,
     topLangs,
     updatedAt: new Date().toISOString().slice(0, 10),
   };
@@ -177,6 +185,9 @@ function getSeedData(login) {
     totalContributions: null,
     currentStreak: null,
     longestStreak: null,
+    activeDays: null,
+    peakWeek: null,
+    weeklyTotals: [4, 7, 5, 11, 9, 14, 12, 18, 15, 22, 19, 25, 21, 28, 24, 30, 26, 33, 29, 36, 31, 38, 35, 42],
     topLangs: [
       { name: "JavaScript", color: "#F7DF1E", pct: 38.0 },
       { name: "TypeScript / React", color: "#38BDF8", pct: 24.0 },
@@ -198,10 +209,10 @@ function renderStatsSvg(data) {
   const curStreak = data.isLive ? `${data.currentStreak}d` : "Sync";
   const maxStreak = data.isLive ? `${data.longestStreak}d` : "Ready";
   const statusText = data.isLive
-    ? `Live GitHub API • Updated ${data.updatedAt}`
-    : "Initial Card • Live stats sync automatically on GitHub Action run";
+    ? `LIVE TELEMETRY // Updated ${data.updatedAt}`
+    : "INITIAL TELEMETRY // Live metrics sync automatically via GitHub Actions";
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 230" width="540" height="230" role="img" aria-label="${escapeXml(data.login)} GitHub Stats">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 245" width="540" height="245" role="img" aria-label="${escapeXml(data.login)} GitHub Stats">
   <defs>
     <linearGradient id="stRing" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#38BDF8" />
@@ -211,61 +222,63 @@ function renderStatsSvg(data) {
     <style>
       .sans { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
       .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
-      .hdr { font-size: 14px; font-weight: 700; fill: #38BDF8; }
+      .hdr { font-size: 13.5px; font-weight: 700; fill: #38BDF8; }
       .lbl { font-size: 12.5px; fill: #94A3B8; }
       .val { font-size: 13.5px; font-weight: 700; fill: #F8FAFC; }
-      @keyframes ringDraw {
-        0% { stroke-dashoffset: 220; }
-        100% { stroke-dashoffset: 38; }
-      }
-      @keyframes glowPulse {
-        0%, 100% { opacity: 0.75; }
-        50% { opacity: 1; }
-      }
-      .ring-anim { stroke-dasharray: 220; animation: ringDraw 1.8s ease-out forwards; }
+      @keyframes ringDraw { 0% { stroke-dashoffset: 230; } 100% { stroke-dashoffset: 38; } }
+      @keyframes glowPulse { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+      .ring-anim { stroke-dasharray: 230; animation: ringDraw 1.8s ease-out forwards; }
       .flame { animation: glowPulse 2s ease-in-out infinite; }
     </style>
   </defs>
 
-  <rect x="1" y="1" width="538" height="228" rx="14" fill="#0B1120" stroke="#1E293B" stroke-width="1.5" />
-  <text x="24" y="32" class="mono hdr">📊 ${escapeXml(data.login)}&apos;s GitHub Overview</text>
-  <text x="516" y="32" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">GitHub GraphQL</text>
-
-  <!-- Left Metrics Column -->
-  <g transform="translate(24, 56)">
-    <text x="0" y="14" class="sans lbl">⭐ Total Stars Earned</text>
-    <text x="275" y="14" text-anchor="end" class="mono val">${escapeXml(stars)}</text>
-
-    <text x="0" y="42" class="sans lbl">💻 Total Commits (Year)</text>
-    <text x="275" y="42" text-anchor="end" class="mono val">${escapeXml(commits)}</text>
-
-    <text x="0" y="70" class="sans lbl">🔀 Pull Requests</text>
-    <text x="275" y="70" text-anchor="end" class="mono val">${escapeXml(prs)}</text>
-
-    <text x="0" y="98" class="sans lbl">🐛 Issues Opened</text>
-    <text x="275" y="98" text-anchor="end" class="mono val">${escapeXml(issues)}</text>
-
-    <text x="0" y="126" class="sans lbl">📦 Owned Repositories</text>
-    <text x="275" y="126" text-anchor="end" class="mono val">${escapeXml(repos)}</text>
+  <rect x="1" y="1" width="538" height="243" rx="16" fill="#070C18" stroke="#1E3A5F" stroke-width="1.5" />
+  <g stroke="#38BDF8" stroke-width="1.6" fill="none" opacity="0.65">
+    <path d="M10 24 V10 H24" /><path d="M516 10 H530 V24" />
+    <path d="M10 221 V235 H24" /><path d="M516 235 H530 V221" />
   </g>
 
-  <!-- Vertical Divider -->
-  <line x1="326" y1="52" x2="326" y2="188" stroke="#1E293B" stroke-width="1.2" />
+  <text x="24" y="34" class="mono hdr">📊 ${escapeXml(data.login)} // GITHUB TELEMETRY</text>
+  <text x="516" y="34" text-anchor="end" class="mono" font-size="10.5" fill="#34D399">● GRAPHQL</text>
 
-  <!-- Right Streak & Contributions Gauge -->
-  <g transform="translate(432, 108)">
-    <circle cx="0" cy="0" r="35" fill="none" stroke="#1E293B" stroke-width="6" />
-    <circle class="ring-anim" cx="0" cy="0" r="35" fill="none" stroke="url(#stRing)" stroke-width="6" stroke-linecap="round" transform="rotate(-90)" />
+  <g transform="translate(24, 58)">
+    <rect x="0" y="0" width="286" height="26" rx="6" fill="#0B1324" />
+    <text x="10" y="17" class="sans lbl">⭐ Total Stars Earned</text>
+    <text x="276" y="17" text-anchor="end" class="mono val">${escapeXml(stars)}</text>
+
+    <rect x="0" y="31" width="286" height="26" rx="6" fill="#0B1324" />
+    <text x="10" y="48" class="sans lbl">💻 Total Commits (Year)</text>
+    <text x="276" y="48" text-anchor="end" class="mono val">${escapeXml(commits)}</text>
+
+    <rect x="0" y="62" width="286" height="26" rx="6" fill="#0B1324" />
+    <text x="10" y="79" class="sans lbl">🔀 Pull Requests</text>
+    <text x="276" y="79" text-anchor="end" class="mono val">${escapeXml(prs)}</text>
+
+    <rect x="0" y="93" width="286" height="26" rx="6" fill="#0B1324" />
+    <text x="10" y="110" class="sans lbl">🐛 Issues Opened</text>
+    <text x="276" y="110" text-anchor="end" class="mono val">${escapeXml(issues)}</text>
+
+    <rect x="0" y="124" width="286" height="26" rx="6" fill="#0B1324" />
+    <text x="10" y="141" class="sans lbl">📦 Owned Repositories</text>
+    <text x="276" y="141" text-anchor="end" class="mono val">${escapeXml(repos)}</text>
+  </g>
+
+  <line x1="328" y1="54" x2="328" y2="205" stroke="#1E293B" stroke-width="1.2" />
+
+  <g transform="translate(432, 112)">
+    <circle cx="0" cy="0" r="38" fill="none" stroke="#1E293B" stroke-width="6.5" />
+    <circle class="ring-anim" cx="0" cy="0" r="38" fill="none" stroke="url(#stRing)" stroke-width="6.5" stroke-linecap="round" transform="rotate(-90)" />
     <text x="0" y="-2" text-anchor="middle" class="mono" font-size="16" font-weight="700" fill="#F8FAFC">${escapeXml(contrib)}</text>
     <text x="0" y="14" text-anchor="middle" class="mono" font-size="9.5" fill="#7DD3FC">CONTRIBS</text>
   </g>
 
-  <text x="382" y="176" text-anchor="middle" class="mono flame" font-size="11.5" fill="#34D399">🔥 Current: ${escapeXml(curStreak)}</text>
-  <text x="480" y="176" text-anchor="middle" class="mono" font-size="11.5" fill="#A5B4FC">🏆 Best: ${escapeXml(maxStreak)}</text>
+  <rect x="344" y="168" width="84" height="26" rx="6" fill="#064E3B" />
+  <text x="386" y="185" text-anchor="middle" class="mono flame" font-size="10.8" font-weight="700" fill="#34D399">🔥 ${escapeXml(curStreak)}</text>
+  <rect x="436" y="168" width="84" height="26" rx="6" fill="#1E1B4B" />
+  <text x="478" y="185" text-anchor="middle" class="mono" font-size="10.8" font-weight="700" fill="#A5B4FC">🏆 ${escapeXml(maxStreak)}</text>
 
-  <!-- Footer -->
-  <line x1="24" y1="198" x2="516" y2="198" stroke="#1E293B" stroke-width="1" />
-  <text x="24" y="216" class="mono" font-size="10.5" fill="#64748B">${escapeXml(statusText)}</text>
+  <line x1="24" y1="214" x2="516" y2="214" stroke="#1E293B" stroke-width="1" />
+  <text x="24" y="231" class="mono" font-size="10" fill="#64748B">${escapeXml(statusText)}</text>
 </svg>
 `;
 }
@@ -287,24 +300,24 @@ function renderLangsSvg(data) {
   const rows = langs
     .map((l, idx) => {
       const col = idx % 2 === 0 ? 24 : 242;
-      const row = Math.floor(idx / 2) * 34 + 94;
-      const barMax = 180;
+      const row = Math.floor(idx / 2) * 36 + 94;
+      const barMax = 186;
       const barW = Math.max(8, (l.pct / 100) * barMax);
       return `<g transform="translate(${col}, ${row})">
         <circle cx="5" cy="5" r="4.5" fill="${escapeXml(l.color)}" />
         <text x="16" y="9" class="sans" font-size="12" font-weight="600" fill="#E2E8F0">${escapeXml(l.name)}</text>
-        <text x="184" y="9" text-anchor="end" class="mono" font-size="11" fill="#94A3B8">${l.pct}%</text>
-        <rect x="0" y="16" width="${barMax}" height="5" rx="2.5" fill="#1E293B" />
-        <rect class="bar-fill" x="0" y="16" width="${barW.toFixed(1)}" height="5" rx="2.5" fill="${escapeXml(l.color)}" />
+        <text x="186" y="9" text-anchor="end" class="mono" font-size="11" fill="#94A3B8">${l.pct}%</text>
+        <rect x="0" y="16" width="${barMax}" height="5.5" rx="2.75" fill="#1E293B" />
+        <rect class="bar-fill" x="0" y="16" width="${barW.toFixed(1)}" height="5.5" rx="2.75" fill="${escapeXml(l.color)}" />
       </g>`;
     })
     .join("\n  ");
 
   const footer = data.isLive
-    ? `Calculated from ${data.totalRepos} owned repositories`
-    : "Profile Stack Baseline • Live repo breakdown syncs on push";
+    ? `COMPUTED FROM ${data.totalRepos} OWNED REPOSITORIES`
+    : "STACK BASELINE // Live repo language breakdown syncs on push";
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 230" width="460" height="230" role="img" aria-label="${escapeXml(data.login)} Most Used Languages">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 245" width="460" height="245" role="img" aria-label="${escapeXml(data.login)} Most Used Languages">
   <defs>
     <clipPath id="stackedClip">
       <rect x="24" y="54" width="${totalBarWidth}" height="10" rx="5" />
@@ -312,18 +325,18 @@ function renderLangsSvg(data) {
     <style>
       .sans { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
       .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
-      @keyframes growBar {
-        from { transform: scaleX(0); }
-        to { transform: scaleX(1); }
-      }
+      @keyframes growBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
       .bar-fill { transform-box: fill-box; transform-origin: left; animation: growBar 1.2s ease-out forwards; }
     </style>
   </defs>
 
-  <rect x="1" y="1" width="458" height="228" rx="14" fill="#0B1120" stroke="#1E293B" stroke-width="1.5" />
-  <text x="24" y="32" class="mono" font-size="14" font-weight="700" fill="#A5B4FC">💻 Most Used Languages</text>
+  <rect x="1" y="1" width="458" height="243" rx="16" fill="#070C18" stroke="#1E3A5F" stroke-width="1.5" />
+  <g stroke="#818CF8" stroke-width="1.6" fill="none" opacity="0.65">
+    <path d="M10 24 V10 H24" /><path d="M436 10 H450 V24" />
+    <path d="M10 221 V235 H24" /><path d="M436 235 H450 V221" />
+  </g>
+  <text x="24" y="34" class="mono" font-size="13.5" font-weight="700" fill="#A5B4FC">💻 LANGUAGE TELEMETRY</text>
 
-  <!-- Stacked Language Bar -->
   <g clip-path="url(#stackedClip)">
     <g transform="translate(24, 54)">
       ${stackedSegments}
@@ -332,8 +345,97 @@ function renderLangsSvg(data) {
 
   ${rows}
 
-  <line x1="24" y1="198" x2="436" y2="198" stroke="#1E293B" stroke-width="1" />
-  <text x="24" y="216" class="mono" font-size="10.5" fill="#64748B">${escapeXml(footer)}</text>
+  <line x1="24" y1="214" x2="436" y2="214" stroke="#1E293B" stroke-width="1" />
+  <text x="24" y="231" class="mono" font-size="10" fill="#64748B">${escapeXml(footer)}</text>
+</svg>
+`;
+}
+
+function renderActivityPulseSvg(data) {
+  const series = data.weeklyTotals?.length ? data.weeklyTotals : [0, 1, 0, 2];
+  const maxVal = Math.max(1, ...series);
+  const left = 36;
+  const right = 1004;
+  const top = 66;
+  const bottom = 158;
+  const width = right - left;
+  const height = bottom - top;
+
+  const points = series.map((val, idx) => {
+    const x =
+      series.length === 1
+        ? left + width / 2
+        : left + (idx / (series.length - 1)) * width;
+    const y = bottom - (val / maxVal) * height;
+    return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+  });
+
+  const polylinePoints = points.map((p) => `${p[0]},${p[1]}`).join(" ");
+  const areaPoints = `${left},${bottom} ${polylinePoints} ${right},${bottom}`;
+
+  const activeText = data.isLive ? `${data.activeDays}d` : "Auto";
+  const peakText = data.isLive ? `${data.peakWeek}/wk` : "Sync";
+  const totalText = data.isLive ? `${formatNumber(data.totalContributions)}` : "Live";
+  const footer = data.isLive
+    ? `52-Week Contribution Velocity • Peak ${data.peakWeek} commits/wk • ${data.activeDays} active days`
+    : "Initial Velocity Waveform • Live 52-week contribution curve syncs on GitHub Action run";
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 205" width="1040" height="205" role="img" aria-label="${escapeXml(data.login)} Contribution Activity Pulse">
+  <defs>
+    <linearGradient id="pulseFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.0" />
+    </linearGradient>
+    <linearGradient id="pulseLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+      @keyframes scanSweep {
+        0% { transform: translateX(0px); opacity: 0; }
+        10% { opacity: 0.7; }
+        90% { opacity: 0.7; }
+        100% { transform: translateX(968px); opacity: 0; }
+      }
+      .scanner { animation: scanSweep 5.5s linear infinite; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1038" height="203" rx="16" fill="#070C18" stroke="#1E3A5F" stroke-width="1.5" />
+  <g stroke="#34D399" stroke-width="1.6" fill="none" opacity="0.65">
+    <path d="M10 24 V10 H24" /><path d="M1016 10 H1030 V24" />
+    <path d="M10 181 V195 H24" /><path d="M1016 195 H1030 V181" />
+  </g>
+
+  <text x="30" y="36" class="mono" font-size="13" font-weight="700" fill="#34D399">📈 CONTRIBUTION VELOCITY WAVEFORM</text>
+
+  <!-- Telemetry Badges -->
+  <g transform="translate(612, 16)">
+    <rect width="126" height="24" rx="6" fill="#0B1324" stroke="#1E3A5F" />
+    <text x="63" y="16" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#38BDF8">ACTIVE: ${escapeXml(activeText)}</text>
+    <rect x="136" width="126" height="24" rx="6" fill="#0B1324" stroke="#312E81" />
+    <text x="199" y="16" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#A5B4FC">PEAK: ${escapeXml(peakText)}</text>
+    <rect x="272" width="126" height="24" rx="6" fill="#0B1324" stroke="#065F46" />
+    <text x="335" y="16" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#34D399">YEAR: ${escapeXml(totalText)}</text>
+  </g>
+
+  <!-- Grid Lines -->
+  <g stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4">
+    <line x1="${left}" y1="66" x2="${right}" y2="66" />
+    <line x1="${left}" y1="112" x2="${right}" y2="112" />
+    <line x1="${left}" y1="${bottom}" x2="${right}" y2="${bottom}" />
+  </g>
+
+  <!-- Area & Curve -->
+  <polygon points="${areaPoints}" fill="url(#pulseFill)" />
+  <polyline points="${polylinePoints}" fill="none" stroke="url(#pulseLine)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+
+  <!-- Scanning vertical telemetry line -->
+  <line class="scanner" x1="${left}" y1="62" x2="${left}" y2="${bottom}" stroke="#7DD3FC" stroke-width="1.5" />
+
+  <text x="30" y="186" class="mono" font-size="10.5" fill="#64748B">${escapeXml(footer)}</text>
 </svg>
 `;
 }
@@ -349,7 +451,8 @@ async function main() {
 
   fs.writeFileSync(path.join(ASSETS_DIR, "github-stats.svg"), renderStatsSvg(data), "utf8");
   fs.writeFileSync(path.join(ASSETS_DIR, "top-langs.svg"), renderLangsSvg(data), "utf8");
-  console.log(`Generated stats SVGs for ${USERNAME} (live=${data.isLive})`);
+  fs.writeFileSync(path.join(ASSETS_DIR, "activity-pulse.svg"), renderActivityPulseSvg(data), "utf8");
+  console.log(`Generated stats, langs & pulse SVGs for ${USERNAME} (live=${data.isLive})`);
 }
 
 main().catch((err) => {

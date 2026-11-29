@@ -10,6 +10,7 @@ on:
     paths-ignore:
       - "assets/github-stats.svg"
       - "assets/top-langs.svg"
+      - "assets/activity-pulse.svg"
       - "assets/snake-dark.svg"
       - "assets/snake-light.svg"
 

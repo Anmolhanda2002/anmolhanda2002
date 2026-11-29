@@ -1,118 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" width="1000" height="240" role="img" aria-label="Anmol Handa End-to-End Engineering Architecture">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 265" width="1040" height="265" role="img" aria-label="Anmol Handa End-to-End Engineering Topology">
   <defs>
     <style>
       .sans { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
       .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
-      .hdr { font-size: 13px; font-weight: 700; letter-spacing: 0.6px; }
-      .card-title { font-size: 15px; font-weight: 700; fill: #F8FAFC; }
+      .hdr { font-size: 13px; font-weight: 700; letter-spacing: 0.7px; }
+      .card-title { font-size: 15.5px; font-weight: 700; fill: #F8FAFC; }
       .card-sub { font-size: 12px; fill: #94A3B8; }
       .pill { font-size: 11px; font-weight: 600; }
 
-      @keyframes flowDash {
-        to { stroke-dashoffset: -24; }
-      }
-      @keyframes pulseNode {
-        0%, 100% { opacity: 0.45; transform: scale(1); }
-        50% { opacity: 1; transform: scale(1.18); }
-      }
+      @keyframes flowDash { to { stroke-dashoffset: -24; } }
       @keyframes packetMove {
         0% { transform: translateX(0px); opacity: 0; }
         15% { opacity: 1; }
         85% { opacity: 1; }
-        100% { transform: translateX(46px); opacity: 0; }
+        100% { transform: translateX(48px); opacity: 0; }
       }
-      .wire { stroke-dasharray: 6 6; animation: flowDash 1.1s linear infinite; }
-      .pkt1 { animation: packetMove 1.8s linear infinite; }
-      .pkt2 { animation: packetMove 1.8s linear 0.6s infinite; }
-      .pkt3 { animation: packetMove 1.8s linear 1.2s infinite; }
+      @keyframes halo {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 1; }
+      }
+      .wire { stroke-dasharray: 6 6; animation: flowDash 1s linear infinite; }
+      .pkt1 { animation: packetMove 1.7s linear infinite; }
+      .pkt2 { animation: packetMove 1.7s linear 0.55s infinite; }
+      .pkt3 { animation: packetMove 1.7s linear 1.1s infinite; }
+      .led { animation: halo 2.2s ease-in-out infinite; }
     </style>
   </defs>
 
-  <rect x="1" y="1" width="998" height="238" rx="16" fill="#0B1120" stroke="#1E293B" stroke-width="1.5" />
+  <rect x="1" y="1" width="1038" height="263" rx="16" fill="#070C18" stroke="#1E3A5F" stroke-width="1.5" />
 
-  <!-- Section label -->
-  <text x="28" y="34" class="mono hdr" fill="#38BDF8">⚡ HOW I ARCHITECT PRODUCTION SYSTEMS</text>
-  <text x="972" y="34" text-anchor="end" class="mono" font-size="11.5" fill="#64748B">UI → API → Async Queue → AI &amp; Storage</text>
+  <!-- Subtle Grid -->
+  <g stroke="#0F172A" stroke-width="1">
+    <path d="M0 65 H1040 M0 130 H1040 M0 195 H1040" />
+    <path d="M260 0 V265 M520 0 V265 M780 0 V265" />
+  </g>
 
-  <!-- Animated connectors -->
-  <line class="wire" x1="234" y1="132" x2="280" y2="132" stroke="#38BDF8" stroke-width="2" />
-  <circle class="pkt1" cx="234" cy="132" r="3.5" fill="#7DD3FC" />
+  <!-- Corner Brackets -->
+  <g stroke="#38BDF8" stroke-width="1.8" fill="none" opacity="0.7">
+    <path d="M12 28 V12 H28" />
+    <path d="M1012 12 H1028 V28" />
+    <path d="M12 237 V253 H28" />
+    <path d="M1012 253 H1028 V237" />
+  </g>
 
-  <line class="wire" x1="486" y1="132" x2="532" y2="132" stroke="#818CF8" stroke-width="2" />
-  <circle class="pkt2" cx="486" cy="132" r="3.5" fill="#A5B4FC" />
+  <text x="30" y="38" class="mono hdr" fill="#38BDF8">⚡ SYSTEM ARCHITECTURE BLUEPRINT</text>
+  <text x="1010" y="38" text-anchor="end" class="mono" font-size="11.5" fill="#64748B">CLIENT ⇄ API GATEWAY ⇄ REDIS / AI ⇄ CLOUD</text>
 
-  <line class="wire" x1="738" y1="132" x2="784" y2="132" stroke="#34D399" stroke-width="2" />
-  <circle class="pkt3" cx="738" cy="132" r="3.5" fill="#6EE7B7" />
+  <!-- Connectors -->
+  <line class="wire" x1="244" y1="145" x2="292" y2="145" stroke="#38BDF8" stroke-width="2.2" />
+  <circle class="pkt1" cx="244" cy="145" r="4" fill="#7DD3FC" />
+
+  <line class="wire" x1="506" y1="145" x2="554" y2="145" stroke="#818CF8" stroke-width="2.2" />
+  <circle class="pkt2" cx="506" cy="145" r="4" fill="#A5B4FC" />
+
+  <line class="wire" x1="768" y1="145" x2="816" y2="145" stroke="#34D399" stroke-width="2.2" />
+  <circle class="pkt3" cx="768" cy="145" r="4" fill="#6EE7B7" />
 
   <!-- Node 1: Frontend -->
-  <g transform="translate(28, 56)">
-    <rect width="206" height="156" rx="12" fill="#0F172A" stroke="#1E3A5F" stroke-width="1.4" />
-    <rect width="206" height="4" rx="2" fill="#38BDF8" />
-    <circle cx="22" cy="28" r="5" fill="#38BDF8" />
-    <text x="36" y="33" class="sans card-title">Frontend Layer</text>
-    <text x="16" y="58" class="sans card-sub">Responsive Dashboards</text>
-    <text x="16" y="76" class="sans card-sub">&amp; Media Config Studios</text>
-    <rect x="16" y="94" width="76" height="22" rx="5" fill="#082F49" />
-    <text x="54" y="109" text-anchor="middle" fill="#38BDF8" class="mono pill">React.js</text>
-    <rect x="100" y="94" width="90" height="22" rx="5" fill="#082F49" />
-    <text x="145" y="109" text-anchor="middle" fill="#38BDF8" class="mono pill">Angular / RN</text>
-    <rect x="16" y="122" width="84" height="22" rx="5" fill="#172554" />
-    <text x="58" y="137" text-anchor="middle" fill="#93C5FD" class="mono pill">Tailwind</text>
-    <rect x="108" y="122" width="82" height="22" rx="5" fill="#172554" />
-    <text x="149" y="137" text-anchor="middle" fill="#93C5FD" class="mono pill">Three.js</text>
+  <g transform="translate(30, 62)">
+    <rect width="214" height="172" rx="12" fill="#0B1324" stroke="#1E3A5F" stroke-width="1.4" />
+    <rect width="214" height="4" rx="2" fill="#38BDF8" />
+    <circle class="led" cx="22" cy="28" r="5" fill="#38BDF8" />
+    <text x="36" y="33" class="sans card-title">01. Client Studio</text>
+    <text x="16" y="58" class="sans card-sub">Responsive Dashboards,</text>
+    <text x="16" y="76" class="sans card-sub">3D UI &amp; Media Previews</text>
+    <rect x="16" y="96" width="84" height="24" rx="6" fill="#082F49" />
+    <text x="58" y="112" text-anchor="middle" fill="#38BDF8" class="mono pill">React.js</text>
+    <rect x="108" y="96" width="90" height="24" rx="6" fill="#082F49" />
+    <text x="153" y="112" text-anchor="middle" fill="#38BDF8" class="mono pill">Angular / RN</text>
+    <rect x="16" y="128" width="84" height="24" rx="6" fill="#172554" />
+    <text x="58" y="144" text-anchor="middle" fill="#93C5FD" class="mono pill">Tailwind</text>
+    <rect x="108" y="128" width="90" height="24" rx="6" fill="#172554" />
+    <text x="153" y="144" text-anchor="middle" fill="#93C5FD" class="mono pill">Three.js</text>
   </g>
 
   <!-- Node 2: Backend & Async -->
-  <g transform="translate(280, 56)">
-    <rect width="206" height="156" rx="12" fill="#0F172A" stroke="#312E81" stroke-width="1.4" />
-    <rect width="206" height="4" rx="2" fill="#818CF8" />
-    <circle cx="22" cy="28" r="5" fill="#818CF8" />
-    <text x="36" y="33" class="sans card-title">API &amp; SaaS Core</text>
-    <text x="16" y="58" class="sans card-sub">REST APIs, Auth, Billing</text>
-    <text x="16" y="76" class="sans card-sub">&amp; Async Job Processing</text>
-    <rect x="16" y="94" width="84" height="22" rx="5" fill="#1E1B4B" />
-    <text x="58" y="109" text-anchor="middle" fill="#A5B4FC" class="mono pill">Node/Express</text>
-    <rect x="108" y="94" width="82" height="22" rx="5" fill="#1E1B4B" />
-    <text x="149" y="109" text-anchor="middle" fill="#A5B4FC" class="mono pill">Redis Queue</text>
-    <rect x="16" y="122" width="84" height="22" rx="5" fill="#2E1065" />
-    <text x="58" y="137" text-anchor="middle" fill="#C4B5FD" class="mono pill">Django/PHP</text>
-    <rect x="108" y="122" width="82" height="22" rx="5" fill="#2E1065" />
-    <text x="149" y="137" text-anchor="middle" fill="#C4B5FD" class="mono pill">WHMCS API</text>
+  <g transform="translate(292, 62)">
+    <rect width="214" height="172" rx="12" fill="#0B1324" stroke="#312E81" stroke-width="1.4" />
+    <rect width="214" height="4" rx="2" fill="#818CF8" />
+    <circle class="led" cx="22" cy="28" r="5" fill="#818CF8" />
+    <text x="36" y="33" class="sans card-title">02. API &amp; Async Bus</text>
+    <text x="16" y="58" class="sans card-sub">REST APIs, SaaS Billing,</text>
+    <text x="16" y="76" class="sans card-sub">Callbacks &amp; Redis Queues</text>
+    <rect x="16" y="96" width="90" height="24" rx="6" fill="#1E1B4B" />
+    <text x="61" y="112" text-anchor="middle" fill="#A5B4FC" class="mono pill">Node/Express</text>
+    <rect x="114" y="96" width="84" height="24" rx="6" fill="#1E1B4B" />
+    <text x="156" y="112" text-anchor="middle" fill="#A5B4FC" class="mono pill">Redis Bus</text>
+    <rect x="16" y="128" width="90" height="24" rx="6" fill="#2E1065" />
+    <text x="61" y="144" text-anchor="middle" fill="#C4B5FD" class="mono pill">Django/PHP</text>
+    <rect x="114" y="128" width="84" height="24" rx="6" fill="#2E1065" />
+    <text x="156" y="144" text-anchor="middle" fill="#C4B5FD" class="mono pill">WHMCS</text>
   </g>
 
   <!-- Node 3: AI & Multi-Agent -->
-  <g transform="translate(532, 56)">
-    <rect width="206" height="156" rx="12" fill="#0F172A" stroke="#065F46" stroke-width="1.4" />
-    <rect width="206" height="4" rx="2" fill="#34D399" />
-    <circle cx="22" cy="28" r="5" fill="#34D399" />
-    <text x="36" y="33" class="sans card-title">AI Workflows</text>
-    <text x="16" y="58" class="sans card-sub">Image, Video &amp; Music</text>
-    <text x="16" y="76" class="sans card-sub">Multi-Agent Generation</text>
-    <rect x="16" y="94" width="90" height="22" rx="5" fill="#064E3B" />
-    <text x="61" y="109" text-anchor="middle" fill="#34D399" class="mono pill">Gemini API</text>
-    <rect x="114" y="94" width="76" height="22" rx="5" fill="#064E3B" />
-    <text x="152" y="109" text-anchor="middle" fill="#34D399" class="mono pill">GenAI</text>
-    <rect x="16" y="122" width="90" height="22" rx="5" fill="#022C22" />
-    <text x="61" y="137" text-anchor="middle" fill="#6EE7B7" class="mono pill">Multi-Agent</text>
-    <rect x="114" y="122" width="76" height="22" rx="5" fill="#022C22" />
-    <text x="152" y="137" text-anchor="middle" fill="#6EE7B7" class="mono pill">ML Basics</text>
+  <g transform="translate(554, 62)">
+    <rect width="214" height="172" rx="12" fill="#0B1324" stroke="#065F46" stroke-width="1.4" />
+    <rect width="214" height="4" rx="2" fill="#34D399" />
+    <circle class="led" cx="22" cy="28" r="5" fill="#34D399" />
+    <text x="36" y="33" class="sans card-title">03. AI Media Core</text>
+    <text x="16" y="58" class="sans card-sub">Multi-Agent Generation</text>
+    <text x="16" y="76" class="sans card-sub">Image, Video &amp; Music AI</text>
+    <rect x="16" y="96" width="94" height="24" rx="6" fill="#064E3B" />
+    <text x="63" y="112" text-anchor="middle" fill="#34D399" class="mono pill">Gemini API</text>
+    <rect x="118" y="96" width="80" height="24" rx="6" fill="#064E3B" />
+    <text x="158" y="112" text-anchor="middle" fill="#34D399" class="mono pill">GenAI</text>
+    <rect x="16" y="128" width="94" height="24" rx="6" fill="#022C22" />
+    <text x="63" y="144" text-anchor="middle" fill="#6EE7B7" class="mono pill">Multi-Agent</text>
+    <rect x="118" y="128" width="80" height="24" rx="6" fill="#022C22" />
+    <text x="158" y="144" text-anchor="middle" fill="#6EE7B7" class="mono pill">ML Flow</text>
   </g>
 
   <!-- Node 4: Data & Cloud -->
-  <g transform="translate(784, 56)">
-    <rect width="188" height="156" rx="12" fill="#0F172A" stroke="#7C2D12" stroke-width="1.4" />
-    <rect width="188" height="4" rx="2" fill="#F59E0B" />
-    <circle cx="22" cy="28" r="5" fill="#F59E0B" />
-    <text x="36" y="33" class="sans card-title">Data &amp; Cloud</text>
-    <text x="16" y="58" class="sans card-sub">Scalable Persistence</text>
-    <text x="16" y="76" class="sans card-sub">&amp; Cloud Deployments</text>
-    <rect x="16" y="94" width="76" height="22" rx="5" fill="#451A03" />
-    <text x="54" y="109" text-anchor="middle" fill="#FBBF24" class="mono pill">MongoDB</text>
-    <rect x="100" y="94" width="72" height="22" rx="5" fill="#451A03" />
-    <text x="136" y="109" text-anchor="middle" fill="#FBBF24" class="mono pill">SQL</text>
-    <rect x="16" y="122" width="76" height="22" rx="5" fill="#431407" />
-    <text x="54" y="137" text-anchor="middle" fill="#FDBA74" class="mono pill">AWS</text>
-    <rect x="100" y="122" width="72" height="22" rx="5" fill="#431407" />
-    <text x="136" y="137" text-anchor="middle" fill="#FDBA74" class="mono pill">Docker</text>
+  <g transform="translate(816, 62)">
+    <rect width="194" height="172" rx="12" fill="#0B1324" stroke="#78350F" stroke-width="1.4" />
+    <rect width="194" height="4" rx="2" fill="#F59E0B" />
+    <circle class="led" cx="22" cy="28" r="5" fill="#F59E0B" />
+    <text x="36" y="33" class="sans card-title">04. Data &amp; Cloud</text>
+    <text x="16" y="58" class="sans card-sub">High-Availability Storage</text>
+    <text x="16" y="76" class="sans card-sub">&amp; Container Deployments</text>
+    <rect x="16" y="96" width="80" height="24" rx="6" fill="#451A03" />
+    <text x="56" y="112" text-anchor="middle" fill="#FBBF24" class="mono pill">MongoDB</text>
+    <rect x="104" y="96" width="74" height="24" rx="6" fill="#451A03" />
+    <text x="141" y="112" text-anchor="middle" fill="#FBBF24" class="mono pill">SQL</text>
+    <rect x="16" y="128" width="80" height="24" rx="6" fill="#431407" />
+    <text x="56" y="144" text-anchor="middle" fill="#FDBA74" class="mono pill">AWS</text>
+    <rect x="104" y="128" width="74" height="24" rx="6" fill="#431407" />
+    <text x="141" y="144" text-anchor="middle" fill="#FDBA74" class="mono pill">Docker</text>
   </g>
 </svg>

@@ -1,136 +1,177 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Anmol Handa - Full Stack Developer and AI Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Anmol Handa — Full Stack Developer and AI Engineer Command HUD">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070B14" />
-      <stop offset="50%" stop-color="#0D1627" />
-      <stop offset="100%" stop-color="#13223D" />
+    <linearGradient id="bgCyber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#040711" />
+      <stop offset="48%" stop-color="#091326" />
+      <stop offset="100%" stop-color="#0F1E3A" />
     </linearGradient>
-    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#F8FAFC" />
-      <stop offset="55%" stop-color="#7DD3FC" />
-      <stop offset="100%" stop-color="#A5B4FC" />
+      <stop offset="40%" stop-color="#38BDF8" />
+      <stop offset="75%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#34D399" />
     </linearGradient>
-    <linearGradient id="wave1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.28" />
-      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.28" />
-      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.28" />
-    </linearGradient>
-    <linearGradient id="wave2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45" />
-      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.45" />
-    </linearGradient>
-    <radialGradient id="orb1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28" />
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="orb2" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.24" />
+    <linearGradient id="hudLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.9" />
       <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="plasma1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.28" />
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="plasma2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.48" />
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.48" />
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34" />
+      <stop offset="60%" stop-color="#6366F1" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#091326" stop-opacity="0" />
     </radialGradient>
-    <clipPath id="cardClip">
-      <rect x="0" y="0" width="1200" height="300" rx="18" />
+    <clipPath id="heroClip">
+      <rect x="0" y="0" width="1200" height="340" rx="20" />
     </clipPath>
     <style>
-      .title { font: 800 46px 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -0.5px; }
-      .subtitle { font: 600 20px 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: 0.3px; }
-      .meta { font: 500 14px 'JetBrains Mono', 'Fira Code', Consolas, monospace; letter-spacing: 0.4px; }
-      .badge-txt { font: 600 12px 'JetBrains Mono', 'Fira Code', Consolas, monospace; letter-spacing: 0.8px; }
-      @keyframes floatOrb1 {
-        0%, 100% { transform: translate(0px, 0px) scale(1); }
-        50% { transform: translate(45px, -20px) scale(1.1); }
-      }
-      @keyframes floatOrb2 {
-        0%, 100% { transform: translate(0px, 0px) scale(1); }
-        50% { transform: translate(-40px, 22px) scale(1.08); }
-      }
-      @keyframes waveSlide1 {
-        0% { transform: translateX(0px); }
-        100% { transform: translateX(-600px); }
-      }
-      @keyframes waveSlide2 {
-        0% { transform: translateX(-600px); }
-        100% { transform: translateX(0px); }
-      }
-      @keyframes pulseDot {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.45; transform: scale(1.45); }
-      }
-      @keyframes waveHand {
+      .sans { font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace; }
+      .hero-name { font-size: 52px; font-weight: 800; letter-spacing: 2px; }
+      .hero-sub { font-size: 19px; font-weight: 600; letter-spacing: 0.6px; }
+      .hud-txt { font-size: 11.5px; font-weight: 600; letter-spacing: 1px; }
+
+      @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes spinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+      @keyframes pulse { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+      @keyframes scanMove { 0% { transform: translateY(-60px); } 100% { transform: translateY(360px); } }
+      @keyframes waveA { 0% { transform: translateX(0); } 100% { transform: translateX(-600px); } }
+      @keyframes waveB { 0% { transform: translateX(-600px); } 100% { transform: translateX(0); } }
+      @keyframes handWave {
         0%, 100% { transform: rotate(0deg); }
         15% { transform: rotate(18deg); }
         30% { transform: rotate(-10deg); }
         45% { transform: rotate(16deg); }
         60% { transform: rotate(-6deg); }
-        75% { transform: rotate(10deg); }
       }
-      @keyframes twinkle {
-        0%, 100% { opacity: 0.2; }
-        50% { opacity: 0.9; }
-      }
-      .orb-a { animation: floatOrb1 10s ease-in-out infinite; }
-      .orb-b { animation: floatOrb2 12s ease-in-out infinite; }
-      .w1 { animation: waveSlide1 14s linear infinite; }
-      .w2 { animation: waveSlide2 10s linear infinite; }
-      .dot-pulse { transform-origin: 421px 55px; animation: pulseDot 2s ease-in-out infinite; }
-      .hand-wave { transform-origin: 902px 124px; animation: waveHand 2.8s ease-in-out infinite; }
-      .s1 { animation: twinkle 3.2s ease-in-out infinite; }
-      .s2 { animation: twinkle 4.5s ease-in-out 1s infinite; }
-      .s3 { animation: twinkle 3.8s ease-in-out 0.5s infinite; }
+      @keyframes nodeFloat { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
+
+      .orbit-cw { transform-origin: 145px 170px; animation: spinSlow 24s linear infinite; }
+      .orbit-ccw { transform-origin: 1055px 170px; animation: spinRev 28s linear infinite; }
+      .scan { animation: scanMove 6s linear infinite; }
+      .w-a { animation: waveA 13s linear infinite; }
+      .w-b { animation: waveB 9.5s linear infinite; }
+      .dot-live { transform-origin: 360px 54px; animation: pulse 2s ease-in-out infinite; }
+      .hand { transform-origin: 868px 142px; animation: handWave 2.8s ease-in-out infinite; }
+      .n1 { animation: nodeFloat 3.1s ease-in-out infinite; }
+      .n2 { animation: nodeFloat 4.2s ease-in-out 0.9s infinite; }
+      .n3 { animation: nodeFloat 3.6s ease-in-out 1.6s infinite; }
     </style>
   </defs>
 
-  <g clip-path="url(#cardClip)">
-    <rect width="1200" height="300" fill="url(#bgGrad)" />
+  <g clip-path="url(#heroClip)">
+    <rect width="1200" height="340" fill="url(#bgCyber)" />
 
-    <!-- Subtle tech grid -->
-    <g stroke="#1E293B" stroke-width="1" opacity="0.45">
-      <path d="M0 60 H1200 M0 120 H1200 M0 180 H1200 M0 240 H1200" />
-      <path d="M150 0 V300 M300 0 V300 M450 0 V300 M600 0 V300 M750 0 V300 M900 0 V300 M1050 0 V300" />
+    <!-- Perspective Cyber Grid -->
+    <g stroke="#1E293B" stroke-width="1" opacity="0.42">
+      <path d="M0 50 H1200 M0 100 H1200 M0 150 H1200 M0 200 H1200 M0 250 H1200 M0 300 H1200" />
+      <path d="M100 0 V340 M200 0 V340 M300 0 V340 M400 0 V340 M500 0 V340 M600 0 V340 M700 0 V340 M800 0 V340 M900 0 V340 M1000 0 V340 M1100 0 V340" />
     </g>
 
-    <!-- Glowing animated orbs -->
-    <circle class="orb-a" cx="220" cy="85" r="190" fill="url(#orb1)" />
-    <circle class="orb-b" cx="980" cy="120" r="210" fill="url(#orb2)" />
+    <!-- Central Core Aura -->
+    <ellipse cx="600" cy="155" rx="420" ry="150" fill="url(#coreGlow)" />
 
-    <!-- Twinkling stars / particles -->
-    <circle class="s1" cx="95" cy="52" r="2.2" fill="#38BDF8" />
-    <circle class="s2" cx="185" cy="190" r="1.8" fill="#A5B4FC" />
-    <circle class="s3" cx="1040" cy="58" r="2.4" fill="#38BDF8" />
-    <circle class="s1" cx="1115" cy="165" r="2" fill="#34D399" />
-    <circle class="s2" cx="890" cy="45" r="1.6" fill="#7DD3FC" />
-    <circle class="s3" cx="290" cy="48" r="1.8" fill="#818CF8" />
+    <!-- Left Orbital AI Radar -->
+    <g class="orbit-cw" opacity="0.65">
+      <circle cx="145" cy="170" r="88" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="10 8" />
+      <circle cx="145" cy="170" r="62" fill="none" stroke="#818CF8" stroke-width="1" stroke-dasharray="4 6" />
+      <circle cx="145" cy="82" r="4" fill="#38BDF8" />
+      <circle cx="233" cy="170" r="3.5" fill="#34D399" />
+    </g>
+    <circle cx="145" cy="170" r="24" fill="#0B1324" stroke="#38BDF8" stroke-width="1.5" />
+    <text x="145" y="175" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#38BDF8">&lt;/&gt;</text>
 
-    <!-- Status Pill -->
-    <rect x="403" y="40" width="394" height="30" rx="15" fill="#0F172A" fill-opacity="0.88" stroke="#1E3A5F" stroke-width="1.2" />
-    <circle class="dot-pulse" cx="421" cy="55" r="4.5" fill="#34D399" />
-    <text x="435" y="59.5" fill="#CBD5E1" class="badge-txt">FULL STACK DEVELOPER  •  AI ENGINEER</text>
+    <!-- Right Orbital Neural Ring -->
+    <g class="orbit-ccw" opacity="0.65">
+      <circle cx="1055" cy="170" r="88" fill="none" stroke="#818CF8" stroke-width="1.2" stroke-dasharray="12 7" />
+      <circle cx="1055" cy="170" r="62" fill="none" stroke="#34D399" stroke-width="1" stroke-dasharray="5 5" />
+      <circle cx="1055" cy="82" r="4" fill="#A5B4FC" />
+      <circle cx="967" cy="170" r="3.5" fill="#38BDF8" />
+    </g>
+    <circle cx="1055" cy="170" r="24" fill="#0B1324" stroke="#818CF8" stroke-width="1.5" />
+    <text x="1055" y="175" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#A5B4FC">AI</text>
 
-    <!-- Main Heading -->
-    <text x="565" y="132" text-anchor="middle" fill="url(#titleGrad)" class="title">Hi there, I'm Anmol Handa</text>
-    <g class="hand-wave">
-      <text x="902" y="132" font-size="40" text-anchor="middle">👋</text>
+    <!-- Synaptic Links & Stars -->
+    <g stroke="#38BDF8" stroke-width="0.9" opacity="0.22">
+      <line x1="230" y1="115" x2="335" y2="75" />
+      <line x1="970" y1="115" x2="865" y2="75" />
+    </g>
+    <circle class="n1" cx="230" cy="115" r="2.5" fill="#38BDF8" />
+    <circle class="n2" cx="335" cy="75" r="2" fill="#34D399" />
+    <circle class="n3" cx="970" cy="115" r="2.5" fill="#818CF8" />
+    <circle class="n1" cx="865" cy="75" r="2" fill="#38BDF8" />
+
+    <!-- Holographic Scan Beam -->
+    <rect class="scan" x="0" y="0" width="1200" height="48" fill="url(#scanGrad)" />
+
+    <!-- Top Telemetry Pill -->
+    <rect x="338" y="37" width="524" height="34" rx="17" fill="#091120" fill-opacity="0.92" stroke="#1E3A5F" stroke-width="1.4" />
+    <circle class="dot-live" cx="360" cy="54" r="4.8" fill="#34D399" />
+    <text x="610" y="58.5" text-anchor="middle" fill="#E2E8F0" class="mono hud-txt">SYS.ONLINE // FULL STACK DEVELOPER &amp; AI ENGINEER</text>
+
+    <!-- Main Title + Waving Hand -->
+    <text x="580" y="150" text-anchor="middle" fill="url(#nameGrad)" class="sans hero-name">ANMOL HANDA</text>
+    <g class="hand">
+      <text x="868" y="148" font-size="40" text-anchor="middle">👋</text>
     </g>
 
-    <!-- Subtitle -->
-    <text x="600" y="176" text-anchor="middle" fill="#94A3B8" class="subtitle">
-      MERN Stack Architect  •  Generative AI &amp; Multi-Agent Workflows  •  SaaS Systems
+    <!-- Glowing Underline -->
+    <rect x="330" y="170" width="540" height="2" fill="url(#hudLine)" />
+
+    <!-- Role Subtitle -->
+    <text x="600" y="204" text-anchor="middle" fill="#CBD5E1" class="sans hero-sub">
+      MERN Stack Architect  •  Multi-Agent AI Systems  •  SaaS &amp; Cloud Engineering
     </text>
 
-    <!-- Tech Highlight Pill Bar -->
-    <text x="600" y="214" text-anchor="middle" fill="#38BDF8" class="meta">
-      React.js  •  Node.js  •  Express  •  MongoDB  •  Redis  •  Gemini AI  •  AWS  •  Docker
-    </text>
+    <!-- Tech Telemetry Strip -->
+    <g transform="translate(262, 224)">
+      <rect width="122" height="26" rx="6" fill="#0B1426" stroke="#1E3A5F" />
+      <text x="61" y="17" text-anchor="middle" fill="#38BDF8" class="mono" font-size="11.5" font-weight="600">⚛️ React / RN</text>
 
-    <!-- Animated Waves -->
-    <g class="w1">
-      <path d="M0,255 C150,225 300,285 450,255 C600,225 750,285 900,255 C1050,225 1200,285 1350,255 C1500,225 1650,285 1800,255 L1800,310 L0,310 Z" fill="url(#wave1)" />
-    </g>
-    <g class="w2">
-      <path d="M0,268 C150,295 300,242 450,268 C600,295 750,242 900,268 C1050,295 1200,242 1350,268 C1500,295 1650,242 1800,268 L1800,310 L0,310 Z" fill="url(#wave2)" />
+      <rect x="134" width="132" height="26" rx="6" fill="#0B1426" stroke="#312E81" />
+      <text x="200" y="17" text-anchor="middle" fill="#A5B4FC" class="mono" font-size="11.5" font-weight="600">⚡ Node / Redis</text>
+
+      <rect x="278" width="136" height="26" rx="6" fill="#0B1426" stroke="#065F46" />
+      <text x="346" y="17" text-anchor="middle" fill="#34D399" class="mono" font-size="11.5" font-weight="600">🤖 Gemini / AI</text>
+
+      <rect x="426" width="124" height="26" rx="6" fill="#0B1426" stroke="#1E3A5F" />
+      <text x="488" y="17" text-anchor="middle" fill="#7DD3FC" class="mono" font-size="11.5" font-weight="600">🍃 MongoDB/SQL</text>
+
+      <rect x="562" width="114" height="26" rx="6" fill="#0B1426" stroke="#78350F" />
+      <text x="619" y="17" text-anchor="middle" fill="#FBBF24" class="mono" font-size="11.5" font-weight="600">☁️ AWS/Docker</text>
     </g>
 
-    <!-- Subtle inner border -->
-    <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="18" fill="none" stroke="#1E293B" stroke-width="1.5" />
+    <!-- Cyber HUD Corner Brackets -->
+    <g stroke="#38BDF8" stroke-width="2.2" fill="none" opacity="0.85">
+      <path d="M18 42 V18 H42" />
+      <path d="M1158 18 H1182 V42" />
+      <path d="M18 298 V322 H42" />
+      <path d="M1158 322 H1182 V298" />
+    </g>
+
+    <!-- Dual Animated Plasma Waves -->
+    <g class="w-a">
+      <path d="M0,295 C150,265 300,325 450,295 C600,265 750,325 900,295 C1050,265 1200,325 1350,295 C1500,265 1650,325 1800,295 L1800,350 L0,350 Z" fill="url(#plasma1)" />
+    </g>
+    <g class="w-b">
+      <path d="M0,308 C150,335 300,282 450,308 C600,335 750,282 900,308 C1050,335 1200,282 1350,308 C1500,335 1650,282 1800,308 L1800,350 L0,350 Z" fill="url(#plasma2)" />
+    </g>
+
+    <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="20" fill="none" stroke="#1E3A5F" stroke-width="1.5" />
   </g>
 </svg>
