@@ -20,16 +20,16 @@
 
   <g clip-path="url(#stackedClip)">
     <g transform="translate(24, 54)">
-      <rect x="0.0" y="0" width="276.5" height="10" fill="#f1e05a" /><rect x="276.5" y="0" width="120.3" height="10" fill="#3178c6" /><rect x="396.8" y="0" width="14.0" height="10" fill="#663399" /><rect x="410.8" y="0" width="4.0" height="10" fill="#c6538c" /><rect x="414.8" y="0" width="4.0" height="10" fill="#e34c26" />
+      <rect x="0.0" y="0" width="276.9" height="10" fill="#f1e05a" /><rect x="276.9" y="0" width="120.3" height="10" fill="#3178c6" /><rect x="397.2" y="0" width="14.0" height="10" fill="#663399" /><rect x="411.2" y="0" width="4.0" height="10" fill="#c6538c" /><rect x="415.2" y="0" width="4.0" height="10" fill="#e34c26" />
     </g>
   </g>
 
   <g transform="translate(24, 94)">
         <circle cx="5" cy="5" r="4.5" fill="#f1e05a" />
         <text x="16" y="9" class="sans" font-size="12" font-weight="600" fill="#E2E8F0">JavaScript</text>
-        <text x="186" y="9" text-anchor="end" class="mono" font-size="11" fill="#94A3B8">67.1%</text>
+        <text x="186" y="9" text-anchor="end" class="mono" font-size="11" fill="#94A3B8">67.2%</text>
         <rect x="0" y="16" width="186" height="5.5" rx="2.75" fill="#1E293B" />
-        <rect class="bar-fill" x="0" y="16" width="124.8" height="5.5" rx="2.75" fill="#f1e05a" />
+        <rect class="bar-fill" x="0" y="16" width="125.0" height="5.5" rx="2.75" fill="#f1e05a" />
       </g>
   <g transform="translate(242, 94)">
         <circle cx="5" cy="5" r="4.5" fill="#3178c6" />
